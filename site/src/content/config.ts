@@ -1,5 +1,5 @@
 import { defineCollection, z } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 
 const entries = defineCollection({
   loader: glob({ pattern: '**/*.yaml', base: '../data/services' }),
@@ -38,4 +38,27 @@ const entries = defineCollection({
   }),
 });
 
-export const collections = { entries };
+const catalog = defineCollection({
+  loader: file('../data/catalog.yaml'),
+  schema: z.object({
+    category: z.string(),
+    name: z.string(),
+    description: z.string(),
+    sources: z.array(z.object({
+      url: z.string(),
+      quote: z.string(),
+      retrieved: z.string(),
+      source_type: z.string(),
+    })),
+  }),
+});
+
+const categories = defineCollection({
+  loader: file('../data/categories.yaml'),
+  schema: z.object({
+    order: z.number(),
+    label: z.string(),
+  }),
+});
+
+export const collections = { entries, catalog, categories };

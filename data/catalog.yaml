@@ -1,0 +1,286 @@
+# Service catalog: the AWS services this project covers, grouped by category.
+# Names follow AWS documentation. Every description carries a source and a
+# verbatim quote; retrieved dates record when the quote was captured.
+- id: ec2
+  category: compute
+  name: Amazon EC2
+  description: Secure, resizable compute capacity in the cloud, with a broad choice of processors, storage, networking, operating systems, and purchase models.
+  sources:
+    - url: https://aws.amazon.com/ec2/
+      quote: Amazon EC2 provides secure, resizable compute in the cloud, offering the broadest choice of processor, storage, networking, OS, and purchase model.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: ec2-spot
+  category: compute
+  name: Amazon EC2 Spot Instances
+  description: Unused Amazon EC2 capacity offered at steep discounts compared with On-Demand prices, suited to flexible and fault-tolerant workloads.
+  sources:
+    - url: https://aws.amazon.com/ec2/spot/
+      quote: Amazon EC2 Spot Instances are unused compute capacity in the AWS cloud available to you at steep discounts compared to On-Demand prices.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: ec2-auto-scaling
+  category: compute
+  name: Amazon EC2 Auto Scaling
+  description: Maintains application availability and adjusts Amazon EC2 capacity automatically to meet demand.
+  sources:
+    - url: https://aws.amazon.com/ec2/autoscaling/
+      quote: Amazon EC2 Auto Scaling helps you maintain application availability and define how to scale Amazon EC2 capacity to meet the demands of your application.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: elastic-beanstalk
+  category: compute
+  name: AWS Elastic Beanstalk
+  description: Deploys and manages web applications, handling capacity provisioning, application health monitoring, and other platform tasks.
+  sources:
+    - url: https://aws.amazon.com/elasticbeanstalk/
+      quote: AWS Elastic Beanstalk helps you deploy and manage web applications with capacity provisioning, app health monitoring, and more.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: s3
+  category: storage
+  name: Amazon S3
+  description: Cloud object storage for data lakes, backups, archives, analytics, and AI workloads, including S3 Tables, S3 Vectors, S3 Files, and S3 Express One Zone.
+  sources:
+    - url: https://aws.amazon.com/s3/
+      quote: Amazon S3 is cloud object storage with industry-leading scalability, data availability, security, and performance.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+    - url: https://aws.amazon.com/s3/features/
+      quote: Learn about the feature offerings for Amazon S3.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: ebs
+  category: storage
+  name: Amazon Elastic Block Store (Amazon EBS)
+  description: High-performance block storage for Amazon EC2 instances, presented as a Storage Area Network.
+  sources:
+    - url: https://aws.amazon.com/ebs/
+      quote: Amazon Elastic Block Store (EBS) is an easy to use, high-performance cloud Storage Area Network (SAN).
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: efs
+  category: storage
+  name: Amazon Elastic File System (Amazon EFS)
+  description: Serverless, elastic NFS file storage that AWS compute instances can mount and share.
+  sources:
+    - url: https://aws.amazon.com/efs/
+      quote: Amazon Elastic File System (EFS) provides a simple, scalable fully managed elastic NFS file system for AWS compute instances.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: aurora
+  category: database
+  name: Amazon Aurora
+  description: Global-scale relational database built for the cloud, compatible with MySQL and PostgreSQL.
+  sources:
+    - url: https://aws.amazon.com/rds/aurora/
+      quote: Amazon Aurora is a global-scale relational database service built for the cloud with full MySQL and PostgreSQL compatibility.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: aurora-dsql
+  category: database
+  name: Amazon Aurora DSQL
+  description: Serverless, distributed SQL database with virtually unlimited scale, high availability, and no infrastructure to manage.
+  sources:
+    - url: https://aws.amazon.com/rds/aurora/dsql/
+      quote: Amazon Aurora DSQL is a serverless distributed SQL database with virtually unlimited scale, highest availability, and zero infrastructure management.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: aurora-postgresql-limitless
+  category: database
+  name: Amazon Aurora PostgreSQL Limitless Database
+  description: Automated horizontal scaling for Aurora PostgreSQL that processes millions of write transactions per second across shards while operating as a single database.
+  sources:
+    - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/limitless.html
+      quote: Amazon Aurora PostgreSQL Limitless Database provides automated horizontal scaling to process millions of write transactions per second and manages petabytes of data while maintaining the simplicity of operating inside a single database.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: dynamodb
+  category: database
+  name: Amazon DynamoDB
+  description: Serverless, fully managed key-value NoSQL database for high-performance applications at any scale, with built-in security, continuous backups, and multi-Region replication.
+  sources:
+    - url: https://aws.amazon.com/dynamodb/
+      quote: Amazon DynamoDB is a fully managed, serverless, key-value NoSQL database that runs high-performance applications at any scale, with built-in security, continuous backups, and automated multi-region replication.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: elasticache
+  category: database
+  name: Amazon ElastiCache
+  description: Serverless, fully managed in-memory caching compatible with Valkey, Memcached, and Redis OSS, with microsecond latency.
+  sources:
+    - url: https://aws.amazon.com/elasticache/
+      quote: Amazon ElastiCache is a serverless, fully managed caching service delivering microsecond latency performance with full Valkey-, Memcached-, and Redis OSS-compatibility.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: rds
+  category: database
+  name: Amazon Relational Database Service (Amazon RDS)
+  description: Fully managed relational databases for Aurora, PostgreSQL, MySQL, SQL Server, and other engines.
+  sources:
+    - url: https://aws.amazon.com/rds/
+      quote: Amazon Relational Database Service (RDS) is a fully managed, open source cloud database service that allows you to easily operate and scale your relational database of choice, including Amazon Aurora, PostgreSQL, SQL Server, and MySQL.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: ecr
+  category: container
+  name: Amazon Elastic Container Registry (Amazon ECR)
+  description: Fully managed container image registry for storing, sharing, and deploying container images.
+  sources:
+    - url: https://aws.amazon.com/ecr/
+      quote: Amazon Elastic Container Registry (ECR) is a fully managed Docker container registry that makes it easy to store, share, and deploy container images.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: ecs
+  category: container
+  name: Amazon Elastic Container Service (Amazon ECS)
+  description: Fully managed container orchestration that is easy to use, scalable, secure, and reliable.
+  sources:
+    - url: https://aws.amazon.com/ecs/
+      quote: Amazon Elastic Container Service (Amazon ECS) provides a fully managed container service solution that’s easy to use, scalable, secure, and reliable.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: eks
+  category: container
+  name: Amazon Elastic Kubernetes Service (Amazon EKS)
+  description: Managed, Kubernetes-conformant service for running Kubernetes on AWS and on-premises.
+  sources:
+    - url: https://aws.amazon.com/eks/
+      quote: Amazon Elastic Kubernetes Service (EKS) is a managed service and certified Kubernetes conformant to run Kubernetes on AWS and on-premises.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: fargate
+  category: container
+  name: AWS Fargate
+  description: Serverless compute engine for containers that works with Amazon ECS and Amazon EKS, with no servers to manage.
+  sources:
+    - url: https://aws.amazon.com/fargate/
+      quote: AWS Fargate is a serverless compute engine for containers that works with both Amazon Elastic Container Service (ECS) and Amazon Elastic Kubernetes (EKS).
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: cloudtrail
+  category: monitoring
+  name: AWS CloudTrail
+  description: Records AWS API activity for governance, compliance, and operational and risk auditing.
+  sources:
+    - url: https://aws.amazon.com/cloudtrail/
+      quote: AWS CloudTrail enables governance, compliance, operational auditing, and risk auditing of your AWS account.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: cloudwatch
+  category: monitoring
+  name: Amazon CloudWatch
+  description: Monitors AWS resources and applications in real time, with tools for system-wide observability of performance, operational health, and resource utilization.
+  sources:
+    - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+      quote: Amazon CloudWatch monitors your Amazon Web Services (AWS) resources and the applications you run on AWS in real time, and offers many tools to give you system-wide observability of your application performance, operational health, and resource utilization.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: iam
+  category: identity
+  name: AWS Identity and Access Management (IAM)
+  description: Access management for AWS services and resources, with fine-grained permissions and access analysis to refine them.
+  sources:
+    - url: https://aws.amazon.com/iam/
+      quote: Access management for AWS services and resources. Manage fine-grained permissions and analyze access to refine permissions.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: iam-identity-center
+  category: identity
+  name: AWS IAM Identity Center
+  description: Creates or connects workforce identities and manages their access centrally across AWS accounts and applications.
+  sources:
+    - url: https://aws.amazon.com/iam/identity-center/
+      quote: IAM Identity Center helps you securely create, or connect, your workforce identities and manage their access centrally across AWS accounts and applications.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: iam-access-analyzer
+  category: identity
+  name: AWS IAM Access Analyzer
+  description: Tools to set, verify, and refine permissions toward least privilege — access analysis, policy checks, and policy generation.
+  sources:
+    - url: https://aws.amazon.com/iam/access-analyzer/
+      quote: IAM Access Analyzer guides you towards least privilege by providing tools to set, verify, and refine permissions. IAM Access Analyzer provides access analysis, policy checks, and policy generation.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: elb
+  category: networking
+  name: Elastic Load Balancing
+  description: Automatically distributes incoming application traffic across multiple targets and virtual appliances across Availability Zones.
+  sources:
+    - url: https://aws.amazon.com/elasticloadbalancing/
+      quote: Elastic Load Balancing (ELB) automatically distributes incoming application traffic across multiple targets and virtual appliances in one or more Availability Zones (AZs).
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: route53
+  category: networking
+  name: Amazon Route 53
+  description: Highly available and scalable DNS service with routing policies that can reduce latency.
+  sources:
+    - url: https://aws.amazon.com/route53/
+      quote: Amazon Route 53 is a highly available and scalable cloud domain name system (DNS) service.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: shield
+  category: networking
+  name: AWS Shield
+  description: Managed DDoS protection for applications, APIs, and workloads, with 24/7 expert response.
+  sources:
+    - url: https://aws.amazon.com/shield/
+      quote: AWS Shield is a managed cloud DDoS protection service that safeguards enterprise applications, APIs, and workloads.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: vpc
+  category: networking
+  name: Amazon Virtual Private Cloud (Amazon VPC)
+  description: Launch AWS resources in a logically isolated virtual network that you define.
+  sources:
+    - url: https://aws.amazon.com/vpc/
+      quote: Amazon Virtual Private Cloud (VPC) is a service that lets you launch AWS resources in a logically isolated virtual network that you define.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: waf
+  category: networking
+  name: AWS WAF
+  description: Managed web application firewall that protects websites, APIs, and applications from bots, exploits, and Layer 7 attacks.
+  sources:
+    - url: https://aws.amazon.com/waf/
+      quote: AWS WAF is a managed cloud web application firewall (WAF) service that protects websites, APIs, and applications from bots, exploits, and layer 7 attacks.
+      retrieved: '2026-12-01'
+      source_type: aws-doc
+
+- id: bedrock
+  category: ai-ml
+  name: Amazon Bedrock
+  description: Builds generative AI applications and agents at production scale.
+  sources:
+    - url: https://aws.amazon.com/bedrock/
+      quote: 'Amazon Bedrock: The platform for building generative AI applications and agents at production scale'
+      retrieved: '2026-12-01'
+      source_type: aws-doc

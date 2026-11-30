@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import { getCollection } from 'astro:content';
+import { getCatalog } from '../lib/catalog';
 const entries = await getCollection('entries');
-const services = [...new Set(entries.map(e => e.data.service))].sort();
+const { services: catalog } = await getCatalog();
 const controls = [...new Set(entries.map(e => e.data.control_domain))].sort();
 const reviewed = entries.filter(e => e.data.review.status === 'human_reviewed').length;
 const lastReview = entries.map(e => e.data.review.reviewed_on).sort().at(-1) ?? '—';
@@ -36,7 +37,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
   <section class="grid md:grid-cols-2 gap-5 mt-10">
     <a href={`${base}services`} class="card p-6 hover:border-slate-300 transition">
       <h2 class="text-xl font-bold">By service</h2>
-      <p class="mt-2 text-sm leading-relaxed text-slate-600">Start with S3, EC2, IAM, RDS or Bedrock and see every control with its owner.</p>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">{catalog.length} services across compute, storage, database, containers, monitoring, identity and networking. Start with a category and open a service.</p>
       <div class="mt-4 flex gap-2"><StatusBadge value="aws" size="sm" /><StatusBadge value="customer" size="sm" /></div>
     </a>
     <a href={`${base}changes`} class="card p-6 hover:border-slate-300 transition">
@@ -49,7 +50,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
   <div class="mt-10 pt-6 border-t border-slate-200 flex flex-wrap gap-x-10 gap-y-2 text-sm text-slate-500">
     <span>Last human review: <strong class="text-slate-700">{lastReview}</strong></span>
     <span>Entries reviewed: <strong class="text-slate-700">{reviewed}</strong> of <strong class="text-slate-700">{entries.length}</strong></span>
-    <span>Services: <strong class="text-slate-700">{services.length}</strong></span>
+    <span>Services: <strong class="text-slate-700">{catalog.length}</strong></span>
     <span>Control domains: <strong class="text-slate-700">{controls.length}</strong></span>
   </div>
 

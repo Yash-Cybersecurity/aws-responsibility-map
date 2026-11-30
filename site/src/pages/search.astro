@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import StatusBadge from '../components/StatusBadge.astro';
+import { getCatalog } from '../lib/catalog';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const { services } = await getCatalog();
+const NAMES = Object.fromEntries(services.map(s => [s.id, s.name]));
 ---
 <Base title="Search">
   <h1 class="text-3xl font-extrabold">Search</h1>
@@ -13,13 +16,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
   <p id="count" class="mt-4 text-sm text-slate-500"></p>
   <ul id="results" class="mt-2 space-y-2"></ul>
 
-  <script define:vars={{ base }}>
+  <script define:vars={{ base, NAMES }}>
     (async () => {
     const entries = await (await fetch(base + 'data/index.json')).json();
     const q = document.getElementById('q');
     const out = document.getElementById('results');
     const count = document.getElementById('count');
-    const NAME = { s3: 'Amazon S3', ec2: 'Amazon EC2', iam: 'AWS IAM', rds: 'Amazon RDS', bedrock: 'Amazon Bedrock' };
+    const NAME = NAMES;
     const LABEL = { aws: 'AWS', customer: 'Customer', shared: 'Shared', model_provider: 'Model provider', not_stated: 'Not stated' };
     const CLS = { aws: 'bg-[#dbeafe] text-[#1d4ed8]', customer: 'bg-[#ffedd5] text-[#9a3412]', shared: 'bg-[#f3e8ff] text-[#6b21a8]', model_provider: 'bg-[#d1fae5] text-[#047857]', not_stated: 'bg-[#e5e7eb] text-[#374151]' };
     const ICON = { aws: '●', customer: '●', shared: '◆', model_provider: '▲', not_stated: '–' };

@@ -1,0 +1,26 @@
+# Category order and labels for the Services and Matrix pages.
+# Service membership lives in data/catalog.yaml.
+- id: compute
+  order: 1
+  label: Compute
+- id: storage
+  order: 2
+  label: Storage
+- id: database
+  order: 3
+  label: Database
+- id: container
+  order: 4
+  label: Container
+- id: monitoring
+  order: 5
+  label: Monitoring
+- id: identity
+  order: 6
+  label: Identity
+- id: networking
+  order: 7
+  label: Networking
+- id: ai-ml
+  order: 8
+  label: AI and machine learning

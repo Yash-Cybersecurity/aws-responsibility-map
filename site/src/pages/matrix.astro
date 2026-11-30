@@ -1,13 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
 import StatusBadge from '../components/StatusBadge.astro';
+import { getCollection } from 'astro:content';
+import { getCatalog } from '../lib/catalog';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const entries = await getCollection('entries');
+const { services, categories } = await getCatalog();
+const groups = categories
+  .map(c => ({
+    label: c.label,
+    services: services
+      .filter(s => s.category === c.id)
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map(s => ({ id: s.id, name: s.name })),
+  }))
+  .filter(g => g.services.length > 0);
 ---
 <Base title="Responsibility matrix">
   <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
     <div>
       <h1 class="text-3xl font-extrabold">Responsibility matrix</h1>
-      <p class="mt-1 text-sm text-slate-600">Select a cell to see the source, quote and customer actions.</p>
+      <p class="mt-1 text-sm text-slate-600">Select a cell to see the source and quote. Services are grouped by category; a dash means no reviewed entry yet.</p>
     </div>
     <div class="flex flex-wrap items-end gap-3">
       <label class="text-xs font-semibold text-slate-600">Owner
@@ -57,9 +70,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
     <StatusBadge value="shared" size="sm" />
     <StatusBadge value="model_provider" size="sm" />
     <StatusBadge value="not_stated" size="sm" />
+    <span class="text-slate-500">— no reviewed entry yet</span>
   </div>
 
-  <script define:vars={{ base }}>
+  <script define:vars={{ base, groups }}>
     (async () => {
     const SHORT = {
       'encryption-at-rest': 'Encryption at rest',
@@ -92,8 +106,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
     };
 
     const entries = await (await fetch(base + 'data/index.json')).json();
-    const services = [...new Set(entries.map(e => e.service))].sort();
     const controls = [...new Set(entries.map(e => e.control_domain))].sort();
+    const NAME = Object.fromEntries(groups.flatMap(g => g.services.map(s => [s.id, s.name])));
     const get = (s, c) => entries.find(e => e.service === s && e.control_domain === c);
     const ownerSel = document.getElementById('owner');
     const fwSel = document.getElementById('framework');
@@ -116,21 +130,29 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
       const owner = ownerSel.value;
       head.innerHTML = `<th class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-700 sticky left-0 bg-slate-50 z-10">Service</th>` +
         cols.map(c => `<th class="px-4 py-3 text-left text-xs font-bold text-slate-700 whitespace-nowrap">${SHORT[c] || c}</th>`).join('');
-      body.innerHTML = services.map(s => {
-        const cells = cols.map(c => {
-          const e = get(s, c);
-          const v = e?.overall || 'not_stated';
-          const dim = owner !== 'all' && v !== owner ? 'opacity-25' : '';
-          return `<td class="px-4 py-3 border-t border-slate-100 ${dim}"><button data-s="${s}" data-c="${c}" class="cursor-pointer">${badge(v)}</button></td>`;
+      body.innerHTML = groups.map(g => {
+        const groupRow = `<tr><th scope="colgroup" colspan="${cols.length + 1}" class="px-4 py-2 text-left text-[11px] font-bold uppercase tracking-wide text-slate-500 bg-slate-100 border-t border-slate-200">${g.label}</th></tr>`;
+        const rows = g.services.map(s => {
+          const cells = cols.map(c => {
+            const e = get(s.id, c);
+            if (!e) {
+              const dim = owner !== 'all' ? 'opacity-25' : '';
+              return `<td class="px-4 py-3 border-t border-slate-100 ${dim}"><span class="text-slate-300" title="No reviewed entry yet">—</span></td>`;
+            }
+            const v = e.overall || 'not_stated';
+            const dim = owner !== 'all' && v !== owner ? 'opacity-25' : '';
+            return `<td class="px-4 py-3 border-t border-slate-100 ${dim}"><button data-s="${s.id}" data-c="${c}" class="cursor-pointer">${badge(v)}</button></td>`;
+          }).join('');
+          return `<tr><th scope="row" class="px-4 py-3 text-left text-sm font-semibold border-t border-slate-100 sticky left-0 bg-white z-10">${s.name}</th>${cells}</tr>`;
         }).join('');
-        return `<tr><th scope="row" class="px-4 py-3 text-left text-sm font-semibold border-t border-slate-100 sticky left-0 bg-white z-10">${s}</th>${cells}</tr>`;
+        return groupRow + rows;
       }).join('');
       body.querySelectorAll('button[data-s]').forEach(b => b.addEventListener('click', () => show(b.dataset.s, b.dataset.c)));
     }
 
     function show(s, c) {
       const e = get(s, c);
-      if (!e) { panel.innerHTML = `<p class="text-sm text-slate-600">No entry yet for <strong>${s} · ${SHORT[c] || c}</strong>. It renders as <strong>Not stated</strong> until reviewed.</p>`; return; }
+      if (!e) { panel.innerHTML = `<p class="text-sm text-slate-600">No entry yet for <strong>${NAME[s] || s} · ${SHORT[c] || c}</strong>. It renders as <strong>Not stated</strong>.</p>`; return; }
       const src = e.sources?.[0] || {};
       const fw = e.frameworks || {};
       const fwLine = [
@@ -139,18 +161,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
         ...(fw.soc2 || []).map(x => 'SOC 2 ' + x),
       ].join(' · ');
       panel.innerHTML = `
-        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">${s} · ${SHORT[c] || c}</p>
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">${NAME[s] || s} · ${SHORT[c] || c}</p>
         <div class="mt-2">${badge(e.overall, false)}</div>
         <p class="mt-4 text-sm"><strong>AWS:</strong> ${e.responsibility?.aws ?? '—'}</p>
         <p class="mt-1 text-sm"><strong>You:</strong> ${e.responsibility?.customer ?? '—'}</p>
         ${e.responsibility?.model_provider ? `<p class="mt-1 text-sm"><strong>Model provider:</strong> ${e.responsibility.model_provider}</p>` : ''}
         ${src.quote ? `<blockquote class="mt-4 border-l-2 border-slate-300 pl-3 text-sm italic text-slate-600">“${src.quote}”</blockquote>` : ''}
-        ${src.url ? `<p class="mt-3 text-xs text-slate-500">Source: <a class="link" href="${src.url}" target="_blank" rel="noopener">${src.url}</a> · Retrieved ${src.retrieved || '—'} · Reviewed ${e.review?.reviewed_on || '—'}</p>` : ''}
+        ${src.url ? `<p class="mt-3 text-xs text-slate-500">Source: <a class="link" href="${src.url}" target="_blank" rel="noopener">${src.url}</a> · Retrieved ${src.retrieved || '—'}</p>` : ''}
         ${fwLine ? `<p class="mt-3 text-xs text-slate-500">${fwLine}</p>` : ''}
         <button id="copy" class="mt-4 w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">Copy citation</button>
       `;
       document.getElementById('copy').addEventListener('click', async () => {
-        const text = `${s} · ${SHORT[c] || c} · ${LABEL[e.overall]} · ${src.url || ''} · retrieved ${src.retrieved || '—'} · ${location.href}`;
+        const text = `${NAME[s] || s} · ${SHORT[c] || c} · ${LABEL[e.overall]} · ${src.url || ''} · retrieved ${src.retrieved || '—'} · ${location.href}`;
         await navigator.clipboard.writeText(text);
         document.getElementById('copy').textContent = 'Copied';
       });

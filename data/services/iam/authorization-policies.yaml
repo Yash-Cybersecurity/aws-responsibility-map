@@ -1,9 +1,10 @@
 service: iam
-control_domain: identity-and-access
+control_domain: identity-access
+control: authorization-policies
 overall: shared
 responsibility:
   aws: "Provides IAM infrastructure, authentication and authorization services."
-  customer: "Create and manage users, groups, roles, policies."
+  customer: "Create and manage users, groups, roles and policies; validate them with IAM Access Analyzer."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html
@@ -11,6 +12,11 @@ sources:
     quote: "AWS Identity and Access Management (IAM) is a web service that helps you securely control access to AWS resources."
     retrieved: "2026-11-05"
     content_hash: "sha256:iam-id"
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+    source_type: aws-doc
+    quote: "IAM Access Analyzer provides more than 100 policy checks and actionable recommendations to help you author secure and functional policies."
+    retrieved: "2026-11-11"
+    content_hash: "sha256:iam-vuln"
 frameworks:
   nist_800_53: [AC-2, AC-3, AC-6]
   iso_27001_2022: [A.5.15, A.5.16, A.5.18]

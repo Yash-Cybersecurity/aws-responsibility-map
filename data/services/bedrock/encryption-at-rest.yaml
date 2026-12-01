@@ -1,5 +1,6 @@
 service: bedrock
-control_domain: encryption-at-rest
+control_domain: encryption-keys-secrets
+control: encryption-at-rest
 deployment_scope: genai-scope-3
 sub_feature: base-model
 layer: infra

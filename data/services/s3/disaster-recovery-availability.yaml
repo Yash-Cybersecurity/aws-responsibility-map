@@ -1,5 +1,6 @@
 service: s3
-control_domain: availability-and-resilience
+control_domain: backup-recovery-resilience
+control: disaster-recovery-availability
 overall: aws
 responsibility:
   aws: "Redundantly stores objects across a minimum of three Availability Zones and repairs lost redundancy."

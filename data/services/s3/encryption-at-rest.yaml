@@ -1,5 +1,6 @@
 service: s3
-control_domain: encryption-at-rest
+control_domain: encryption-keys-secrets
+control: encryption-at-rest
 overall: shared
 responsibility:
   aws: "Encrypts new objects by default with SSE-S3 and manages the service-side keys."

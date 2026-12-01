@@ -1,5 +1,6 @@
 service: rds
-control_domain: backup-and-recovery
+control_domain: backup-recovery-resilience
+control: backup
 overall: shared
 responsibility:
   aws: "Provides automated backups and snapshots."

@@ -1,5 +1,6 @@
 service: iam
 control_domain: incident-response
+control: incident-response
 overall: shared
 responsibility:
   aws: "Provides access activity logs and findings."

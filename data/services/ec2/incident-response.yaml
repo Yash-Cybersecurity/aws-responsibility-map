@@ -1,5 +1,6 @@
 service: ec2
 control_domain: incident-response
+control: incident-response
 overall: shared
 responsibility:
   aws: "Provides detection services and incident response support."

@@ -1,5 +1,6 @@
 service: iam
-control_domain: key-management
+control_domain: encryption-keys-secrets
+control: key-management
 overall: aws
 responsibility:
   aws: "Manages the keys that protect IAM; customers cannot manage them through IAM or AWS STS."

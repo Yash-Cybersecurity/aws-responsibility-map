@@ -6,6 +6,7 @@ const entries = defineCollection({
   schema: z.object({
     service: z.string(),
     control_domain: z.string(),
+    control: z.string(),
     overall: z.enum(['aws', 'customer', 'shared', 'model_provider', 'not_stated']),
     responsibility: z.object({
       aws: z.string().nullable().optional(),
@@ -61,4 +62,23 @@ const categories = defineCollection({
   }),
 });
 
-export const collections = { entries, catalog, categories };
+const domains = defineCollection({
+  loader: file('../data/domains.yaml'),
+  schema: z.object({
+    order: z.number(),
+    label: z.string(),
+    short: z.string(),
+  }),
+});
+
+const controls = defineCollection({
+  loader: file('../data/controls.yaml'),
+  schema: z.object({
+    domain: z.string(),
+    order: z.number(),
+    label: z.string(),
+    question: z.string(),
+  }),
+});
+
+export const collections = { entries, catalog, categories, domains, controls };

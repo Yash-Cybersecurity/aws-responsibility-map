@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import { getCollection } from 'astro:content';
-import { getCatalog } from '../../lib/catalog';
+import { getCatalog, getTaxonomy } from '../../lib/catalog';
 
 export async function getStaticPaths() {
   const entries = await getCollection('entries');
@@ -18,27 +18,23 @@ const categoryLabel = categories.find(c => c.id === meta?.category)?.label || nu
 const serviceName = meta?.name || service;
 const serviceDescription = meta?.description || null;
 const serviceSource = meta?.sources?.[0] || null;
-const SHORT: Record<string, string> = {
-  'encryption-at-rest': 'Encryption at rest', 'encryption-in-transit': 'Encryption in transit',
-  'key-management': 'Key management', 'identity-and-access': 'Identity and access',
-  'network-exposure': 'Network exposure', 'logging-and-monitoring': 'Logging and monitoring',
-  'patching': 'Patching', 'backup-and-recovery': 'Backup and recovery',
-  'data-classification': 'Data classification', 'vulnerability-management': 'Vulnerability management',
-  'physical-security': 'Physical security', 'incident-response': 'Incident response',
-  'configuration-management': 'Configuration management', 'prompt-and-data-handling': 'Prompts and data handling',
-  'guardrails-and-output-filtering': 'Guardrails and output filtering',
-  'model-weights-and-safety': 'Model weights and safety',
-  'model-output-liability': 'Model output liability',
-  'availability-and-resilience': 'Availability and resilience',
-  'data-retention': 'Data retention',
-  'data-residency': 'Data residency',
-};
+const domains = await getTaxonomy();
+const controlById = Object.fromEntries(domains.flatMap(d => d.controls.map(c => [c.id, { ...c, domainLabel: d.label }])));
+const domainsForService = domains
+  .map(d => ({
+    id: d.id,
+    label: d.label,
+    entries: all
+      .filter(e => e.data.control_domain === d.id)
+      .sort((a, b) => (controlById[a.data.control]?.order ?? 0) - (controlById[b.data.control]?.order ?? 0)),
+  }))
+  .filter(d => d.entries.length > 0);
 const LAYER: Record<string, string> = {
   infra: 'Infrastructure and platform', model: 'Model weights and base safety', data: 'Prompts, RAG data and training data',
   application: 'Guardrails, access and application', governance: 'Logging, privacy and oversight',
 };
 const isAI = service === 'bedrock';
-const actions = all.flatMap(e => (e.data.customer_actions || []).map((a: any) => ({ ...a, control: e.data.control_domain })));
+const actions = all.flatMap(e => (e.data.customer_actions || []).map((a: any) => ({ ...a, control: e.data.control })));
 const layered = all.filter(e => e.data.layer && e.data.deployment_scope);
 const LAYER_ORDER = ['infra', 'model', 'data', 'application', 'governance'];
 const layers = LAYER_ORDER.filter(l => layered.some(e => e.data.layer === l));
@@ -48,8 +44,10 @@ const scopes = [
   ['genai-scope-4', 'Scope 4 · Fine-tune a model'],
   ['genai-scope-5', 'Scope 5 · Train your own'],
 ];
-const panelData = Object.fromEntries(all.map(e => [e.data.control_domain, {
-  name: SHORT[e.data.control_domain] || e.data.control_domain,
+const panelData = Object.fromEntries(all.map(e => [e.data.control, {
+  name: controlById[e.data.control]?.label || e.data.control,
+  domain: controlById[e.data.control]?.domainLabel || e.data.control_domain,
+  question: controlById[e.data.control]?.question || null,
   overall: e.data.overall,
   aws: e.data.responsibility?.aws || null,
   customer: e.data.responsibility?.customer || null,
@@ -80,7 +78,7 @@ const panelData = Object.fromEntries(all.map(e => [e.data.control_domain, {
       <h2 class="font-bold">Your checklist</h2>
       <p class="text-sm text-slate-600 mt-1">What the customer must configure for {serviceName}.</p>
       <ul class="mt-3 space-y-1.5 text-sm">
-        {actions.map(a => <li class="flex gap-2"><span class="text-orange-500">●</span><span><strong>{SHORT[a.control] || a.control}:</strong> {a.type === 'config_rule' ? `AWS Config rule ${a.id}` : a.path || a.type}</span></li>)}
+        {actions.map(a => <li class="flex gap-2"><span class="text-orange-500">●</span><span><strong>{controlById[a.control]?.label || a.control}:</strong> {a.type === 'config_rule' ? `AWS Config rule ${a.id}` : a.path || a.type}</span></li>)}
       </ul>
     </section>
   )}
@@ -126,18 +124,28 @@ const panelData = Object.fromEntries(all.map(e => [e.data.control_domain, {
               <tr><th class="th">Control</th><th class="th">Owner</th><th class="th">Frameworks</th></tr>
             </thead>
             <tbody>
-              {all.map(e => (
-                <tr class="border-t border-slate-100 align-top">
-                  <td class="td"><span class="font-medium">{SHORT[e.data.control_domain] || e.data.control_domain}</span></td>
-                  <td class="td">
-                    <button type="button" data-detail={e.data.control_domain} aria-controls="detail-panel" aria-label={`Show AWS and customer responsibilities for ${SHORT[e.data.control_domain] || e.data.control_domain}`} class="cursor-pointer rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900">
-                      <StatusBadge value={e.data.overall} size="sm" />
-                    </button>
-                  </td>
-                  <td class="td text-xs text-slate-500">
-                    {[...(e.data.frameworks?.nist_800_53 || []).map((x: string) => 'NIST ' + x), ...(e.data.frameworks?.iso_27001_2022 || []).map((x: string) => 'ISO ' + x), ...(e.data.frameworks?.soc2 || []).map((x: string) => 'SOC 2 ' + x)].join(' · ') || '—'}
-                  </td>
-                </tr>
+              {domainsForService.map(d => (
+                <>
+                  <tr class="bg-slate-50/70 border-t border-slate-200">
+                    <td colspan="3" class="px-4 py-2 text-[11px] font-bold uppercase tracking-wide text-slate-500">{d.label}</td>
+                  </tr>
+                  {d.entries.map(e => (
+                    <tr class="border-t border-slate-100 align-top">
+                      <td class="td">
+                        <span class="font-medium">{controlById[e.data.control]?.label || e.data.control}</span>
+                        {controlById[e.data.control]?.question && <span class="mt-0.5 block text-xs text-slate-500">{controlById[e.data.control].question}</span>}
+                      </td>
+                      <td class="td">
+                        <button type="button" data-detail={e.data.control} aria-controls="detail-panel" aria-label={`Show AWS and customer responsibilities for ${controlById[e.data.control]?.label || e.data.control}`} class="cursor-pointer rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900">
+                          <StatusBadge value={e.data.overall} size="sm" />
+                        </button>
+                      </td>
+                      <td class="td text-xs text-slate-500">
+                        {[...(e.data.frameworks?.nist_800_53 || []).map((x: string) => 'NIST ' + x), ...(e.data.frameworks?.iso_27001_2022 || []).map((x: string) => 'ISO ' + x), ...(e.data.frameworks?.soc2 || []).map((x: string) => 'SOC 2 ' + x)].join(' · ') || '—'}
+                      </td>
+                    </tr>
+                  ))}
+                </>
               ))}
             </tbody>
           </table>
@@ -201,8 +209,10 @@ const panelData = Object.fromEntries(all.map(e => [e.data.control_domain, {
           ? '<p class="mt-3 text-xs text-slate-500">Source: <a class="link break-all" href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(e.url) + '</a> · Retrieved ' + esc(e.retrieved || '—') + '</p>'
           : '';
         panel.innerHTML =
-          '<p class="text-xs font-semibold uppercase tracking-wide text-slate-500">' + esc(serviceName) + ' · ' + esc(e.name) + '</p>' +
-          '<div class="mt-2">' + badge(e.overall) + '</div>' +
+          '<p class="text-xs font-semibold uppercase tracking-wide text-slate-500">' + esc(serviceName) + ' · ' + esc(e.domain) + '</p>' +
+          '<h3 class="mt-1 text-lg font-bold leading-snug">' + esc(e.name) + '</h3>' +
+          (e.question ? '<p class="mt-0.5 text-xs italic text-slate-500">' + esc(e.question) + '</p>' : '') +
+          '<div class="mt-3">' + badge(e.overall) + '</div>' +
           '<p class="mt-4 text-sm"><strong>AWS:</strong> ' + (e.aws ? esc(e.aws) : '—') + '</p>' +
           '<p class="mt-1 text-sm"><strong>You:</strong> ' + (e.customer ? esc(e.customer) : '—') + '</p>' +
           (e.modelProvider ? '<p class="mt-1 text-sm"><strong>Model provider:</strong> ' + esc(e.modelProvider) + '</p>' : '') +

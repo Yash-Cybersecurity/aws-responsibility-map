@@ -1,5 +1,6 @@
 service: bedrock
-control_domain: prompt-and-data-handling
+control_domain: ai-model-security
+control: prompt-and-data-handling
 deployment_scope: genai-scope-3
 sub_feature: base-model
 layer: data

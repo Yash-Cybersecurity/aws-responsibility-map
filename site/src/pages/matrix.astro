@@ -2,10 +2,11 @@
 import Base from '../layouts/Base.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import { getCollection } from 'astro:content';
-import { getCatalog } from '../lib/catalog';
+import { getCatalog, getTaxonomy } from '../lib/catalog';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 const entries = await getCollection('entries');
 const { services, categories } = await getCatalog();
+const domains = await getTaxonomy();
 const groups = categories
   .map(c => ({
     label: c.label,
@@ -15,12 +16,14 @@ const groups = categories
       .map(s => ({ id: s.id, name: s.name })),
   }))
   .filter(g => g.services.length > 0);
+const columns = domains.map(d => ({ id: d.id, label: d.label, short: d.short }));
+const controlMeta = domains.flatMap(d => d.controls.map(c => ({ id: c.id, label: c.label, question: c.question })));
 ---
 <Base title="Responsibility matrix">
   <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
     <div>
       <h1 class="text-3xl font-extrabold">Responsibility matrix</h1>
-      <p class="mt-1 text-sm text-slate-600">Select a cell to see the source and quote. Services are grouped by category; a dash means no reviewed entry yet.</p>
+      <p class="mt-1 text-sm text-slate-600 max-w-2xl">One cell per domain, rolled up from the controls inside it. Select a cell for the control-level breakdown, source and quote.</p>
     </div>
     <div class="flex flex-wrap items-end gap-3">
       <label class="text-xs font-semibold text-slate-600">Owner
@@ -45,7 +48,7 @@ const groups = categories
     </div>
   </div>
 
-  <div class="grid lg:grid-cols-[1fr_340px] gap-6 items-start">
+  <div class="grid lg:grid-cols-[1fr_360px] gap-6 items-start">
     <div class="card overflow-hidden">
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
@@ -57,9 +60,9 @@ const groups = categories
       </div>
     </div>
 
-    <aside id="panel" class="card p-5 lg:sticky lg:top-6">
-      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Cell details</p>
-      <p class="mt-2 text-sm text-slate-600">Select any cell in the matrix to see the explanation, quote, source and frameworks.</p>
+    <aside id="panel" class="card p-5 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto">
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Domain details</p>
+      <p class="mt-2 text-sm text-slate-600">Select a cell to see every control in that domain, with its owner, source and quote.</p>
     </aside>
   </div>
 
@@ -70,33 +73,11 @@ const groups = categories
     <StatusBadge value="shared" size="sm" />
     <StatusBadge value="model_provider" size="sm" />
     <StatusBadge value="not_stated" size="sm" />
-    <span class="text-slate-500">— no reviewed entry yet</span>
+    <span class="text-slate-500">— no reviewed control yet</span>
   </div>
 
-  <script define:vars={{ base, groups }}>
+  <script define:vars={{ base, groups, columns, controlMeta }}>
     (async () => {
-    const SHORT = {
-      'encryption-at-rest': 'Encryption at rest',
-      'encryption-in-transit': 'In transit',
-      'key-management': 'Key mgmt',
-      'identity-and-access': 'Access',
-      'network-exposure': 'Network',
-      'logging-and-monitoring': 'Logging',
-      'patching': 'Patching',
-      'backup-and-recovery': 'Backup',
-      'data-classification': 'Data class',
-      'vulnerability-management': 'Vulnerability',
-      'physical-security': 'Physical',
-      'incident-response': 'Incident',
-      'configuration-management': 'Config',
-      'prompt-and-data-handling': 'Prompts & data',
-      'guardrails-and-output-filtering': 'Guardrails',
-      'model-weights-and-safety': 'Model safety',
-      'model-output-liability': 'Model liability',
-      'availability-and-resilience': 'Availability',
-      'data-retention': 'Retention',
-      'data-residency': 'Residency',
-    };
     const LABEL = { aws: 'AWS', customer: 'Customer', shared: 'Shared', model_provider: 'Model provider', not_stated: 'Not stated' };
     const ICON = { aws: '●', customer: '●', shared: '◆', model_provider: '▲', not_stated: '–' };
     const CLS = {
@@ -104,75 +85,121 @@ const groups = categories
       shared: 'bg-[#f3e8ff] text-[#6b21a8]', model_provider: 'bg-[#d1fae5] text-[#047857]',
       not_stated: 'bg-[#e5e7eb] text-[#374151]',
     };
+    const BAR = {
+      aws: 'bg-[#93c5fd]', customer: 'bg-[#fdba74]', shared: 'bg-[#d8b4fe]',
+      model_provider: 'bg-[#6ee7b7]', not_stated: 'bg-[#d1d5db]',
+    };
+    const ORDER = ['aws', 'shared', 'customer', 'model_provider', 'not_stated'];
 
     const entries = await (await fetch(base + 'data/index.json')).json();
-    const controls = [...new Set(entries.map(e => e.control_domain))].sort();
     const NAME = Object.fromEntries(groups.flatMap(g => g.services.map(s => [s.id, s.name])));
-    const get = (s, c) => entries.find(e => e.service === s && e.control_domain === c);
+    const DOMAIN = Object.fromEntries(columns.map(d => [d.id, d]));
+    const CONTROL = Object.fromEntries(controlMeta.map(c => [c.id, c]));
     const ownerSel = document.getElementById('owner');
     const fwSel = document.getElementById('framework');
     const head = document.getElementById('head');
     const body = document.getElementById('body');
     const panel = document.getElementById('panel');
 
-    function visibleControls() {
-      const fw = fwSel.value;
-      if (fw === 'all') return controls;
-      return controls.filter(c => entries.some(e => e.control_domain === c && e.frameworks && e.frameworks[fw]));
+    function esc(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
     }
-
     function badge(v, small = true) {
-      return `<span class="inline-flex items-center gap-1.5 rounded-md font-semibold whitespace-nowrap px-2 py-0.5 text-[11px] ${CLS[v]}"><span class="text-[0.7em]">${ICON[v]}</span>${LABEL[v]}</span>`;
+      const key = CLS[v] ? v : 'not_stated';
+      const pad = small ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-1 text-xs';
+      return `<span class="inline-flex items-center gap-1.5 rounded-md font-semibold whitespace-nowrap ${pad} ${CLS[key]}"><span class="text-[0.7em]">${ICON[key]}</span>${LABEL[key]}</span>`;
+    }
+    function matchFramework(e) {
+      const fw = fwSel.value;
+      return fw === 'all' || (e.frameworks && e.frameworks[fw] && e.frameworks[fw].length > 0);
+    }
+    function visibleColumns() {
+      if (fwSel.value === 'all') return columns;
+      return columns.filter(d => entries.some(e => e.control_domain === d.id && matchFramework(e)));
+    }
+    function controlsFor(service, domain) {
+      return entries.filter(e => e.service === service && e.control_domain === domain && matchFramework(e));
+    }
+    function rollup(list) {
+      const counts = {};
+      list.forEach(e => { counts[e.overall] = (counts[e.overall] || 0) + 1; });
+      return counts;
+    }
+    function bar(counts, total) {
+      return ORDER.filter(k => counts[k]).map(k =>
+        `<span class="${BAR[k]} h-full" style="width:${(counts[k] / total) * 100}%"></span>`
+      ).join('');
     }
 
     function render() {
-      const cols = visibleControls();
+      const cols = visibleColumns();
       const owner = ownerSel.value;
       head.innerHTML = `<th class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-700 sticky left-0 bg-slate-50 z-10">Service</th>` +
-        cols.map(c => `<th class="px-4 py-3 text-left text-xs font-bold text-slate-700 whitespace-nowrap">${SHORT[c] || c}</th>`).join('');
+        cols.map(d => `<th class="px-2 py-3 text-left text-xs font-bold text-slate-700 whitespace-nowrap" title="${esc(d.label)}">${esc(d.short)}</th>`).join('');
       body.innerHTML = groups.map(g => {
         const groupRow = `<tr><th scope="colgroup" colspan="${cols.length + 1}" class="px-4 py-2 text-left text-[11px] font-bold uppercase tracking-wide text-slate-500 bg-slate-100 border-t border-slate-200">${g.label}</th></tr>`;
         const rows = g.services.map(s => {
-          const cells = cols.map(c => {
-            const e = get(s.id, c);
-            if (!e) {
+          const cells = cols.map(d => {
+            const list = controlsFor(s.id, d.id);
+            if (list.length === 0) {
               const dim = owner !== 'all' ? 'opacity-25' : '';
-              return `<td class="px-4 py-3 border-t border-slate-100 ${dim}"><span class="text-slate-300" title="No reviewed entry yet">—</span></td>`;
+              return `<td class="px-2 py-2 border-t border-slate-100 ${dim}"><span class="text-slate-300" title="No reviewed control yet">—</span></td>`;
             }
-            const v = e.overall || 'not_stated';
-            const dim = owner !== 'all' && v !== owner ? 'opacity-25' : '';
-            return `<td class="px-4 py-3 border-t border-slate-100 ${dim}"><button data-s="${s.id}" data-c="${c}" class="cursor-pointer">${badge(v)}</button></td>`;
+            const counts = rollup(list);
+            const dim = owner !== 'all' && !counts[owner] ? 'opacity-25' : '';
+            return `<td class="px-2 py-2 border-t border-slate-100 ${dim}">
+              <button data-s="${s.id}" data-d="${d.id}" class="w-full cursor-pointer rounded-md px-1 py-1 text-left hover:bg-slate-50">
+                <span class="flex h-1.5 w-16 overflow-hidden rounded-full bg-slate-100">${bar(counts, list.length)}</span>
+                <span class="mt-1 block text-[10px] text-slate-500">${list.length} control${list.length === 1 ? '' : 's'}</span>
+              </button>
+            </td>`;
           }).join('');
           return `<tr><th scope="row" class="px-4 py-3 text-left text-sm font-semibold border-t border-slate-100 sticky left-0 bg-white z-10">${s.name}</th>${cells}</tr>`;
         }).join('');
         return groupRow + rows;
       }).join('');
-      body.querySelectorAll('button[data-s]').forEach(b => b.addEventListener('click', () => show(b.dataset.s, b.dataset.c)));
+      body.querySelectorAll('button[data-s]').forEach(b => b.addEventListener('click', () => show(b.dataset.s, b.dataset.d)));
     }
 
-    function show(s, c) {
-      const e = get(s, c);
-      if (!e) { panel.innerHTML = `<p class="text-sm text-slate-600">No entry yet for <strong>${NAME[s] || s} · ${SHORT[c] || c}</strong>. It renders as <strong>Not stated</strong>.</p>`; return; }
-      const src = e.sources?.[0] || {};
-      const fw = e.frameworks || {};
-      const fwLine = [
-        ...(fw.nist_800_53 || []).map(x => 'NIST ' + x),
-        ...(fw.iso_27001_2022 || []).map(x => 'ISO ' + x),
-        ...(fw.soc2 || []).map(x => 'SOC 2 ' + x),
-      ].join(' · ');
+    function show(service, domain) {
+      const d = DOMAIN[domain];
+      const list = controlsFor(service, domain);
+      if (!d || list.length === 0) {
+        panel.innerHTML = '<p class="text-sm text-slate-600">No reviewed control in this cell yet.</p>';
+        return;
+      }
+      const counts = rollup(list);
+      const summary = ORDER.filter(k => counts[k]).map(k =>
+        `<span class="inline-flex items-center gap-1">${badge(k)}<span class="text-xs text-slate-500">${counts[k]}</span></span>`
+      ).join('');
+      const blocks = list.map(e => {
+        const src = e.sources?.[0] || {};
+        const c = CONTROL[e.control] || { label: (e.control || '').replace(/-/g, ' '), question: '' };
+        return `
+          <div class="border-t border-slate-100 pt-3">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-sm font-semibold">${esc(c.label)}</p>
+              ${badge(e.overall)}
+            </div>
+            ${c.question ? `<p class="mt-0.5 text-[11px] italic text-slate-500">${esc(c.question)}</p>` : ''}
+            <p class="mt-2 text-sm"><strong>AWS:</strong> ${esc(e.responsibility?.aws || '—')}</p>
+            <p class="mt-1 text-sm"><strong>You:</strong> ${esc(e.responsibility?.customer || '—')}</p>
+            ${e.responsibility?.model_provider ? `<p class="mt-1 text-sm"><strong>Model provider:</strong> ${esc(e.responsibility.model_provider)}</p>` : ''}
+            ${src.quote ? `<blockquote class="mt-2 border-l-2 border-slate-300 pl-3 text-xs italic text-slate-600">“${esc(src.quote)}”</blockquote>` : ''}
+            ${src.url ? `<p class="mt-2 text-[11px] text-slate-500 break-all">Source: <a class="link" href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.url)}</a> · Retrieved ${esc(src.retrieved || '—')}</p>` : ''}
+          </div>`;
+      }).join('');
       panel.innerHTML = `
-        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">${NAME[s] || s} · ${SHORT[c] || c}</p>
-        <div class="mt-2">${badge(e.overall, false)}</div>
-        <p class="mt-4 text-sm"><strong>AWS:</strong> ${e.responsibility?.aws ?? '—'}</p>
-        <p class="mt-1 text-sm"><strong>You:</strong> ${e.responsibility?.customer ?? '—'}</p>
-        ${e.responsibility?.model_provider ? `<p class="mt-1 text-sm"><strong>Model provider:</strong> ${e.responsibility.model_provider}</p>` : ''}
-        ${src.quote ? `<blockquote class="mt-4 border-l-2 border-slate-300 pl-3 text-sm italic text-slate-600">“${src.quote}”</blockquote>` : ''}
-        ${src.url ? `<p class="mt-3 text-xs text-slate-500">Source: <a class="link" href="${src.url}" target="_blank" rel="noopener">${src.url}</a> · Retrieved ${src.retrieved || '—'}</p>` : ''}
-        ${fwLine ? `<p class="mt-3 text-xs text-slate-500">${fwLine}</p>` : ''}
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">${esc(NAME[service] || service)}</p>
+        <h2 class="mt-1 text-lg font-bold leading-snug">${esc(d.label)}</h2>
+        <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1">${summary}</div>
+        <p class="mt-2 text-xs text-slate-500">${list.length} control${list.length === 1 ? '' : 's'} reviewed in this domain.</p>
+        <div class="mt-4 space-y-3">${blocks}</div>
         <button id="copy" class="mt-4 w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">Copy citation</button>
       `;
       document.getElementById('copy').addEventListener('click', async () => {
-        const text = `${NAME[s] || s} · ${SHORT[c] || c} · ${LABEL[e.overall]} · ${src.url || ''} · retrieved ${src.retrieved || '—'} · ${location.href}`;
+        const owners = ORDER.filter(k => counts[k]).map(k => `${LABEL[k]} ${counts[k]}`).join(', ');
+        const text = `${NAME[service] || service} · ${d.label} · ${owners} · ${location.href}`;
         await navigator.clipboard.writeText(text);
         document.getElementById('copy').textContent = 'Copied';
       });

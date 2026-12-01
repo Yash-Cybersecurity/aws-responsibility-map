@@ -1,5 +1,6 @@
 service: bedrock
-control_domain: encryption-in-transit
+control_domain: encryption-keys-secrets
+control: encryption-in-transit
 overall: shared
 responsibility:
   aws: "Requires TLS 1.2 and recommends TLS 1.3."

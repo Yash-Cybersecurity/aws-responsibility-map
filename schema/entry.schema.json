@@ -1,10 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
-  "required": ["service", "control_domain", "overall", "responsibility", "sources", "review"],
+  "required": ["service", "control_domain", "control", "overall", "responsibility", "sources", "review"],
   "properties": {
     "service": {"type": "string"},
     "control_domain": {"type": "string"},
+    "control": {"type": "string"},
     "deployment_scope": {"type": ["string", "null"]},
     "agentic_scope": {"type": ["string", "null"]},
     "sub_feature": {"type": ["string", "null"]},

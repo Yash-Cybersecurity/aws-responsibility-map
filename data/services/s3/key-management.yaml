@@ -1,5 +1,6 @@
 service: s3
-control_domain: key-management
+control_domain: encryption-keys-secrets
+control: key-management
 overall: shared
 responsibility:
   aws: "Manages SSE-S3 keys; integrates with AWS KMS for SSE-KMS."

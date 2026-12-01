@@ -1,10 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import StatusBadge from '../components/StatusBadge.astro';
-import { getCatalog } from '../lib/catalog';
+import { getCatalog, getTaxonomy } from '../lib/catalog';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 const { services } = await getCatalog();
 const NAMES = Object.fromEntries(services.map(s => [s.id, s.name]));
+const domains = await getTaxonomy();
+const CONTROL = Object.fromEntries(domains.flatMap(d => d.controls.map(c => [c.id, c.label])));
+const DOMAIN = Object.fromEntries(domains.map(d => [d.id, d.label]));
 ---
 <Base title="Search">
   <h1 class="text-3xl font-extrabold">Search</h1>
@@ -16,7 +19,7 @@ const NAMES = Object.fromEntries(services.map(s => [s.id, s.name]));
   <p id="count" class="mt-4 text-sm text-slate-500"></p>
   <ul id="results" class="mt-2 space-y-2"></ul>
 
-  <script define:vars={{ base, NAMES }}>
+  <script define:vars={{ base, NAMES, CONTROL, DOMAIN }}>
     (async () => {
     const entries = await (await fetch(base + 'data/index.json')).json();
     const q = document.getElementById('q');
@@ -26,27 +29,24 @@ const NAMES = Object.fromEntries(services.map(s => [s.id, s.name]));
     const LABEL = { aws: 'AWS', customer: 'Customer', shared: 'Shared', model_provider: 'Model provider', not_stated: 'Not stated' };
     const CLS = { aws: 'bg-[#dbeafe] text-[#1d4ed8]', customer: 'bg-[#ffedd5] text-[#9a3412]', shared: 'bg-[#f3e8ff] text-[#6b21a8]', model_provider: 'bg-[#d1fae5] text-[#047857]', not_stated: 'bg-[#e5e7eb] text-[#374151]' };
     const ICON = { aws: '●', customer: '●', shared: '◆', model_provider: '▲', not_stated: '–' };
-    const SHORT = {
-      'encryption-at-rest': 'Encryption at rest', 'encryption-in-transit': 'Encryption in transit',
-      'key-management': 'Key management', 'identity-and-access': 'Identity and access',
-      'network-exposure': 'Network exposure', 'logging-and-monitoring': 'Logging and monitoring',
-      'patching': 'Patching', 'backup-and-recovery': 'Backup and recovery',
-      'data-classification': 'Data classification', 'vulnerability-management': 'Vulnerability management',
-      'physical-security': 'Physical security', 'incident-response': 'Incident response',
-      'configuration-management': 'Configuration management', 'prompt-and-data-handling': 'Prompts and data handling',
-      'guardrails-and-output-filtering': 'Guardrails and output filtering',
-      'model-weights-and-safety': 'Model weights and safety', 'model-output-liability': 'Model output liability',
-      'availability-and-resilience': 'Availability and resilience', 'data-retention': 'Data retention', 'data-residency': 'Data residency',
-    };
     function render() {
       const term = q.value.toLowerCase().trim();
       if (!term) { out.innerHTML = ''; count.textContent = 'Type to search.'; return; }
-      const hits = entries.filter(e => (e.service + ' ' + e.control_domain + ' ' + e.overall + ' ' + JSON.stringify(e.frameworks || {})).toLowerCase().includes(term)).slice(0, 60);
+      const hits = entries.filter(e => {
+        const haystack = [
+          e.service, NAME[e.service] || '', e.control, CONTROL[e.control] || '',
+          e.control_domain, DOMAIN[e.control_domain] || '', e.overall,
+          JSON.stringify(e.frameworks || {}),
+        ].join(' ').toLowerCase();
+        return haystack.includes(term);
+      }).slice(0, 60);
       count.textContent = hits.length + ' result' + (hits.length === 1 ? '' : 's');
       out.innerHTML = hits.map(e => `<li class="card px-5 py-3 flex flex-wrap items-center gap-3">
         <a class="link font-semibold" href="${base}services/${e.service}">${NAME[e.service] || e.service}</a>
         <span class="text-slate-400">·</span>
-        <span class="text-slate-700">${SHORT[e.control_domain] || e.control_domain}</span>
+        <span class="text-slate-700">${CONTROL[e.control] || e.control}</span>
+        <span class="text-slate-400">·</span>
+        <span class="text-xs text-slate-500">${DOMAIN[e.control_domain] || e.control_domain}</span>
         <span class="ml-auto inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] font-semibold ${CLS[e.overall]}"><span class="text-[0.7em]">${ICON[e.overall]}</span>${LABEL[e.overall]}</span>
       </li>`).join('') || '<li class="text-slate-500">No matches.</li>';
     }

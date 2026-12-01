@@ -2,23 +2,13 @@
 import Base from '../layouts/Base.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import { getCollection } from 'astro:content';
-import { getCatalog } from '../lib/catalog';
+import { getCatalog, getTaxonomy } from '../lib/catalog';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 const entries = (await getCollection('entries')).sort((a, b) => (b.data.review.reviewed_on || '').localeCompare(a.data.review.reviewed_on || ''));
 const { services: catalog } = await getCatalog();
 const NAME: Record<string, string> = Object.fromEntries(catalog.map(s => [s.id, s.name]));
-const SHORT: Record<string, string> = {
-  'encryption-at-rest': 'Encryption at rest', 'encryption-in-transit': 'Encryption in transit',
-  'key-management': 'Key management', 'identity-and-access': 'Identity and access',
-  'network-exposure': 'Network exposure', 'logging-and-monitoring': 'Logging and monitoring',
-  'patching': 'Patching', 'backup-and-recovery': 'Backup and recovery',
-  'data-classification': 'Data classification', 'vulnerability-management': 'Vulnerability management',
-  'physical-security': 'Physical security', 'incident-response': 'Incident response',
-  'configuration-management': 'Configuration management', 'prompt-and-data-handling': 'Prompts and data handling',
-  'guardrails-and-output-filtering': 'Guardrails and output filtering',
-  'model-weights-and-safety': 'Model weights and safety', 'model-output-liability': 'Model output liability',
-  'availability-and-resilience': 'Availability and resilience', 'data-retention': 'Data retention', 'data-residency': 'Data residency',
-};
+const domains = await getTaxonomy();
+const CONTROL: Record<string, string> = Object.fromEntries(domains.flatMap(d => d.controls.map(c => [c.id, c.label])));
 ---
 <Base title="What changed">
   <h1 class="text-3xl font-extrabold">What changed</h1>
@@ -29,7 +19,7 @@ const SHORT: Record<string, string> = {
         <span class="text-slate-500 w-24 shrink-0">{e.data.review.reviewed_on}</span>
         <a class="link font-medium" href={`${base}services/${e.data.service}`}>{NAME[e.data.service] || e.data.service}</a>
         <span class="text-slate-400">·</span>
-        <span class="text-slate-700">{SHORT[e.data.control_domain] || e.data.control_domain}</span>
+        <span class="text-slate-700">{CONTROL[e.data.control] || e.data.control}</span>
         <span class="ml-auto"><StatusBadge value={e.data.overall} size="sm" /></span>
       </div>
     ))}

@@ -1,5 +1,6 @@
 service: s3
-control_domain: logging-and-monitoring
+control_domain: logging-monitoring-detection
+control: logging
 overall: shared
 responsibility:
   aws: "Provides CloudTrail and S3 access logging features."

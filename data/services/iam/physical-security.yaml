@@ -1,5 +1,6 @@
 service: iam
-control_domain: physical-security
+control_domain: infrastructure-physical-security
+control: physical-security
 overall: aws
 responsibility:
   aws: "AWS operates IAM across data centers worldwide."

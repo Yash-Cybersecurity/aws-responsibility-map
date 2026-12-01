@@ -1,5 +1,6 @@
 service: bedrock
-control_domain: network-exposure
+control_domain: network-security
+control: traffic-filtering
 overall: shared
 responsibility:
   aws: "Supports Amazon VPC and AWS PrivateLink."

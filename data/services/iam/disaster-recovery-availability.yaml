@@ -1,5 +1,6 @@
 service: iam
-control_domain: availability-and-resilience
+control_domain: backup-recovery-resilience
+control: disaster-recovery-availability
 overall: aws
 responsibility:
   aws: "Replicates IAM data across multiple servers and data centers for high availability."

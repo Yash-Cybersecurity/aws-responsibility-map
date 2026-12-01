@@ -1,5 +1,6 @@
 service: s3
-control_domain: network-exposure
+control_domain: network-security
+control: traffic-filtering
 overall: shared
 responsibility:
   aws: "Provides network isolation and VPC endpoints."

@@ -6,7 +6,6 @@ v = Draft202012Validator(schema)
 catalog_schema = json.load(open("schema/catalog.schema.json"))
 cv = Draft202012Validator(catalog_schema)
 bad = 0
-AI_DOMAINS = {"prompt-and-data-handling", "guardrails-and-output-filtering"}
 
 # --- service catalog and categories ---
 categories = yaml.safe_load(open("data/categories.yaml")) or []
@@ -34,6 +33,35 @@ for svc in catalog:
     catalog_ids.add(sid)
     if svc.get("category") not in category_ids:
         print(f"data/catalog.yaml[{sid}]: unknown category '{svc.get('category')}'")
+        bad += 1
+
+# --- domains and controls (the taxonomy) ---
+domains = yaml.safe_load(open("data/domains.yaml")) or []
+domain_ids = set()
+for dom in domains:
+    for field in ("id", "order", "label", "short"):
+        if dom.get(field) is None:
+            print(f"data/domains.yaml: domain missing {field}: {dom}")
+            bad += 1
+    if dom.get("id") in domain_ids:
+        print(f"data/domains.yaml: duplicate domain id '{dom.get('id')}'")
+        bad += 1
+    domain_ids.add(dom.get("id"))
+
+controls = yaml.safe_load(open("data/controls.yaml")) or []
+control_to_domain = {}
+for ctl in controls:
+    for field in ("id", "domain", "order", "label", "question"):
+        if ctl.get(field) is None:
+            print(f"data/controls.yaml: control missing {field}: {ctl}")
+            bad += 1
+    cid = ctl.get("id")
+    if cid in control_to_domain:
+        print(f"data/controls.yaml: duplicate control id '{cid}'")
+        bad += 1
+    control_to_domain[cid] = ctl.get("domain")
+    if ctl.get("domain") not in domain_ids:
+        print(f"data/controls.yaml[{cid}]: unknown domain '{ctl.get('domain')}'")
         bad += 1
 
 # --- entries ---
@@ -64,10 +92,24 @@ for path in glob.glob("data/services/**/*.yaml", recursive=True):
     if folder not in catalog_ids:
         print(f"{path}: service '{folder}' is missing from data/catalog.yaml")
         bad += 1
+    # control must exist and belong to the declared domain
+    ctl = entry.get("control")
+    if ctl not in control_to_domain:
+        print(f"{path}: unknown control '{ctl}' (add it to data/controls.yaml)")
+        bad += 1
+    elif control_to_domain[ctl] != entry.get("control_domain"):
+        print(f"{path}: control '{ctl}' belongs to '{control_to_domain[ctl]}', not '{entry.get('control_domain')}'")
+        bad += 1
+    # shared is only honest when both parties have a named part
+    if entry.get("overall") == "shared":
+        resp = entry.get("responsibility") or {}
+        if not resp.get("aws") or not resp.get("customer"):
+            print(f"{path}: overall is 'shared' but both AWS and customer responsibilities are not named")
+            bad += 1
     # AI entries must carry deployment_scope, sub_feature, layer
-    if entry.get("control_domain") in AI_DOMAINS or entry.get("deployment_scope"):
+    if entry.get("control_domain") == "ai-model-security" or entry.get("deployment_scope"):
         for f in ("deployment_scope", "sub_feature", "layer"):
-            if entry.get(f) is None and entry.get("control_domain") in AI_DOMAINS:
+            if entry.get(f) is None and entry.get("control_domain") == "ai-model-security":
                 print(f"{path}: AI entry missing {f}")
                 bad += 1
     # non-null model_provider requires quote + source_type
@@ -85,5 +127,6 @@ for path in glob.glob("data/services/**/*.yaml", recursive=True):
 
 # --- coverage summary (informational) ---
 print(f"catalog: {len(catalog)} services in {len(category_ids)} categories; entries cover {len(entry_services)} services")
+print(f"taxonomy: {len(domain_ids)} domains, {len(control_to_domain)} controls")
 
 sys.exit(1 if bad else 0)

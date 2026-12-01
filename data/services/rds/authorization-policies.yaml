@@ -1,5 +1,6 @@
 service: rds
-control_domain: identity-and-access
+control_domain: identity-access
+control: authorization-policies
 overall: shared
 responsibility:
   aws: "Provides IAM integration and database authentication."

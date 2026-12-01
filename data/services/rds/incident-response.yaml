@@ -1,5 +1,6 @@
 service: rds
 control_domain: incident-response
+control: incident-response
 overall: shared
 responsibility:
   aws: "Provides event notifications and support."

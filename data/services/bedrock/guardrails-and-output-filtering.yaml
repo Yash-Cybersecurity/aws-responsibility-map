@@ -1,5 +1,6 @@
 service: bedrock
-control_domain: guardrails-and-output-filtering
+control_domain: ai-model-security
+control: guardrails-and-output-filtering
 deployment_scope: genai-scope-3
 sub_feature: guardrails
 layer: application

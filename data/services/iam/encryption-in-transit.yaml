@@ -1,5 +1,6 @@
 service: iam
-control_domain: encryption-in-transit
+control_domain: encryption-keys-secrets
+control: encryption-in-transit
 overall: aws
 responsibility:
   aws: "Encrypts IAM and AWS STS traffic in transit using TLS 1.2 and 1.3."

@@ -1,5 +1,6 @@
 service: rds
-control_domain: availability-and-resilience
+control_domain: backup-recovery-resilience
+control: disaster-recovery-availability
 overall: shared
 responsibility:
   aws: "Provides Multi-AZ deployments and managed failover."

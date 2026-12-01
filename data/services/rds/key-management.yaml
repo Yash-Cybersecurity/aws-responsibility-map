@@ -1,5 +1,6 @@
 service: rds
-control_domain: key-management
+control_domain: encryption-keys-secrets
+control: key-management
 overall: shared
 responsibility:
   aws: "Provides AWS KMS integration for RDS encryption."

@@ -1,5 +1,6 @@
 service: ec2
-control_domain: encryption-at-rest
+control_domain: encryption-keys-secrets
+control: encryption-at-rest
 overall: shared
 responsibility:
   aws: "Provides Amazon EBS encryption and KMS integration, and encrypts instance-store volumes by default."

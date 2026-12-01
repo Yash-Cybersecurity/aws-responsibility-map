@@ -1,5 +1,6 @@
 service: s3
-control_domain: configuration-management
+control_domain: configuration-asset-management
+control: configuration-management
 overall: customer
 responsibility:
   aws: "Provides AWS Config and S3 security best practices."

@@ -1,5 +1,6 @@
 service: ec2
-control_domain: encryption-in-transit
+control_domain: encryption-keys-secrets
+control: encryption-in-transit
 overall: customer
 responsibility:
   aws: "Encrypts traffic on the AWS global network at the physical layer."

@@ -1,5 +1,6 @@
 service: iam
-control_domain: logging-and-monitoring
+control_domain: logging-monitoring-detection
+control: logging
 overall: shared
 responsibility:
   aws: "Provides AWS CloudTrail and IAM access activity logs."

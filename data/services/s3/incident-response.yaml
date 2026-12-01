@@ -1,5 +1,6 @@
 service: s3
 control_domain: incident-response
+control: incident-response
 overall: shared
 responsibility:
   aws: "Provides CloudTrail and GuardDuty detection for S3."

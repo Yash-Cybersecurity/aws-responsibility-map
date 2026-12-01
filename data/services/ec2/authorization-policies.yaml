@@ -1,5 +1,6 @@
 service: ec2
-control_domain: identity-and-access
+control_domain: identity-access
+control: authorization-policies
 overall: customer
 responsibility:
   aws: null

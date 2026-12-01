@@ -1,5 +1,6 @@
 service: s3
-control_domain: encryption-in-transit
+control_domain: encryption-keys-secrets
+control: encryption-in-transit
 overall: shared
 responsibility:
   aws: "Supports SSL/TLS for data in transit."

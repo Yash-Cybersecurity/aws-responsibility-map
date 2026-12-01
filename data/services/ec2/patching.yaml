@@ -1,5 +1,6 @@
 service: ec2
-control_domain: patching
+control_domain: vulnerability-patch
+control: patching
 overall: customer
 responsibility:
   aws: null

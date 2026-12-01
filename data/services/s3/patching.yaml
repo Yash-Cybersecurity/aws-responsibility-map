@@ -1,5 +1,6 @@
 service: s3
-control_domain: patching
+control_domain: vulnerability-patch
+control: patching
 overall: aws
 responsibility:
   aws: "Patches and operates the S3 service infrastructure."

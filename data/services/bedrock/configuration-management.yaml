@@ -1,5 +1,6 @@
 service: bedrock
-control_domain: configuration-management
+control_domain: configuration-asset-management
+control: configuration-management
 overall: customer
 responsibility:
   aws: null

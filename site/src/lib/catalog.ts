@@ -10,6 +10,22 @@ export type CatalogService = {
 
 export type Category = { id: string; label: string; order: number };
 
+export type Control = {
+  id: string;
+  domain: string;
+  label: string;
+  question: string;
+  order: number;
+};
+
+export type Domain = {
+  id: string;
+  label: string;
+  short: string;
+  order: number;
+  controls: Control[];
+};
+
 export async function getCatalog(): Promise<{ services: CatalogService[]; categories: Category[] }> {
   const [services, categories] = await Promise.all([
     getCollection('catalog'),
@@ -27,4 +43,23 @@ export async function getCatalog(): Promise<{ services: CatalogService[]; catego
       .map(c => ({ id: c.id, label: c.data.label, order: c.data.order }))
       .sort((a, b) => a.order - b.order),
   };
+}
+
+export async function getTaxonomy(): Promise<Domain[]> {
+  const [domains, controls] = await Promise.all([
+    getCollection('domains'),
+    getCollection('controls'),
+  ]);
+  return domains
+    .map(d => ({
+      id: d.id,
+      label: d.data.label,
+      short: d.data.short,
+      order: d.data.order,
+      controls: controls
+        .filter(c => c.data.domain === d.id)
+        .map(c => ({ id: c.id, domain: c.data.domain, label: c.data.label, question: c.data.question, order: c.data.order }))
+        .sort((a, b) => a.order - b.order),
+    }))
+    .sort((a, b) => a.order - b.order);
 }

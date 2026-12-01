@@ -1,5 +1,6 @@
 service: ec2
-control_domain: data-classification
+control_domain: data-classification-protection
+control: data-classification
 overall: customer
 responsibility:
   aws: null

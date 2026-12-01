@@ -1,5 +1,6 @@
 service: iam
-control_domain: encryption-at-rest
+control_domain: encryption-keys-secrets
+control: encryption-at-rest
 overall: aws
 responsibility:
   aws: "Encrypts data collected and stored by IAM at rest using AES-256 or hashes it with SHA-256."

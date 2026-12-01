@@ -1,5 +1,6 @@
 service: s3
-control_domain: backup-and-recovery
+control_domain: backup-recovery-resilience
+control: backup
 overall: shared
 responsibility:
   aws: "Provides S3 Versioning, Replication, Object Lock and AWS Backup integration."

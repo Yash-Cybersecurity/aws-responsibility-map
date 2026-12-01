@@ -1,5 +1,6 @@
 service: bedrock
-control_domain: patching
+control_domain: vulnerability-patch
+control: patching
 overall: aws
 responsibility:
   aws: "Patches and secures the managed Amazon Bedrock service infrastructure."

@@ -1,5 +1,6 @@
 service: iam
-control_domain: network-exposure
+control_domain: network-security
+control: traffic-filtering
 overall: shared
 responsibility:
   aws: "Provides IAM Access Analyzer for public and cross-account access findings."

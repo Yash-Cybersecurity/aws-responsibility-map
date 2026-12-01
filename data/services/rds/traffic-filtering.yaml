@@ -1,5 +1,6 @@
 service: rds
-control_domain: network-exposure
+control_domain: network-security
+control: traffic-filtering
 overall: customer
 responsibility:
   aws: null

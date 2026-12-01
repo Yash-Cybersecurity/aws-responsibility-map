@@ -1,0 +1,58 @@
+# Navigation groups for the matrix and menus. Controls (the entry unit) live
+# in data/controls.yaml.
+- id: encryption-keys-secrets
+  order: 1
+  label: Encryption, Keys and Secrets
+  short: Encryption & keys
+- id: identity-access
+  order: 2
+  label: Identity and Access
+  short: Identity & access
+- id: compute-workload
+  order: 3
+  label: Compute and Workload
+  short: Compute
+- id: vulnerability-patch
+  order: 4
+  label: Vulnerability and Patch
+  short: Vuln & patch
+- id: logging-monitoring-detection
+  order: 5
+  label: Logging, Monitoring and Detection
+  short: Logging & detection
+- id: data-classification-protection
+  order: 6
+  label: Data Classification and Protection
+  short: Data protection
+- id: backup-recovery-resilience
+  order: 7
+  label: Backup, Recovery and Resilience
+  short: Backup & resilience
+- id: network-security
+  order: 8
+  label: Network Security
+  short: Network
+- id: governance-risk-compliance
+  order: 9
+  label: Governance, Risk and Compliance
+  short: Governance
+- id: infrastructure-physical-security
+  order: 10
+  label: Infrastructure and Physical Security
+  short: Physical
+- id: incident-response
+  order: 11
+  label: Incident Response
+  short: Incident response
+- id: application-api-security
+  order: 12
+  label: Application and API Security
+  short: App & API
+- id: configuration-asset-management
+  order: 13
+  label: Configuration and Asset Management
+  short: Config & assets
+- id: ai-model-security
+  order: 14
+  label: AI and Model Security
+  short: AI & models

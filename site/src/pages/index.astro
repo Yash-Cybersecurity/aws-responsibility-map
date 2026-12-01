@@ -2,10 +2,11 @@
 import Base from '../layouts/Base.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import { getCollection } from 'astro:content';
-import { getCatalog } from '../lib/catalog';
+import { getCatalog, getTaxonomy } from '../lib/catalog';
 const entries = await getCollection('entries');
 const { services: catalog } = await getCatalog();
-const controls = [...new Set(entries.map(e => e.data.control_domain))].sort();
+const taxonomy = await getTaxonomy();
+const controlCount = taxonomy.reduce((n, d) => n + d.controls.length, 0);
 const reviewed = entries.filter(e => e.data.review.status === 'human_reviewed').length;
 const lastReview = entries.map(e => e.data.review.reviewed_on).sort().at(-1) ?? '—';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
@@ -51,7 +52,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
     <span>Last human review: <strong class="text-slate-700">{lastReview}</strong></span>
     <span>Entries reviewed: <strong class="text-slate-700">{reviewed}</strong> of <strong class="text-slate-700">{entries.length}</strong></span>
     <span>Services: <strong class="text-slate-700">{catalog.length}</strong></span>
-    <span>Control domains: <strong class="text-slate-700">{controls.length}</strong></span>
+    <span>Control domains: <strong class="text-slate-700">{taxonomy.length}</strong> · Controls: <strong class="text-slate-700">{controlCount}</strong></span>
   </div>
 
   <script define:vars={{ base }}>

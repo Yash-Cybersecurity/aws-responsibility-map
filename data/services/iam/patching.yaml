@@ -1,5 +1,6 @@
 service: iam
-control_domain: patching
+control_domain: vulnerability-patch
+control: patching
 overall: aws
 responsibility:
   aws: "Patches and operates IAM as a managed AWS service."

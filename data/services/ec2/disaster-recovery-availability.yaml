@@ -1,5 +1,6 @@
 service: ec2
-control_domain: availability-and-resilience
+control_domain: backup-recovery-resilience
+control: disaster-recovery-availability
 overall: shared
 responsibility:
   aws: "Operates physically separated Availability Zones with low-latency, redundant networking."

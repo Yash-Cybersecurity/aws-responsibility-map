@@ -1,5 +1,6 @@
 service: rds
-control_domain: encryption-at-rest
+control_domain: encryption-keys-secrets
+control: encryption-at-rest
 overall: shared
 responsibility:
   aws: "Provides Amazon RDS encryption using AES-256."

@@ -1,0 +1,176 @@
+# The entry unit. Each control answers one question for one service and must
+# carry a single owner throughout its answer. `domain` is only the navigation
+# group shown in the matrix and menus.
+- id: encryption-at-rest
+  domain: encryption-keys-secrets
+  order: 1
+  label: Encryption at rest
+  question: Is data encrypted at rest, and who controls the keys?
+- id: encryption-in-transit
+  domain: encryption-keys-secrets
+  order: 2
+  label: Encryption in transit
+  question: Is data encrypted in transit, and who enforces it?
+- id: key-management
+  domain: encryption-keys-secrets
+  order: 3
+  label: Key management
+  question: Who creates, stores and rotates the encryption keys?
+- id: secrets-credentials
+  domain: encryption-keys-secrets
+  order: 4
+  label: Secrets and credentials
+  question: Who stores and rotates secrets and credentials?
+- id: certificates
+  domain: encryption-keys-secrets
+  order: 5
+  label: Certificates
+  question: Who issues, renews and validates TLS certificates?
+
+- id: authentication-mfa
+  domain: identity-access
+  order: 1
+  label: Authentication and MFA
+  question: Who authenticates users, and is MFA required?
+- id: authorization-policies
+  domain: identity-access
+  order: 2
+  label: Authorization policies
+  question: Who defines and enforces permissions?
+- id: privileged-root-access
+  domain: identity-access
+  order: 3
+  label: Privileged and root access
+  question: Who protects root and other privileged access?
+
+- id: host-os
+  domain: compute-workload
+  order: 1
+  label: Host operating system
+  question: Who owns the guest operating system?
+- id: containers
+  domain: compute-workload
+  order: 2
+  label: Containers
+  question: Who secures the container runtime and images?
+- id: serverless
+  domain: compute-workload
+  order: 3
+  label: Serverless
+  question: Who secures serverless execution and its configuration?
+
+- id: vulnerability-scanning
+  domain: vulnerability-patch
+  order: 1
+  label: Vulnerability scanning
+  question: Who scans for vulnerabilities?
+- id: patching
+  domain: vulnerability-patch
+  order: 2
+  label: Patching
+  question: Who applies patches?
+
+- id: logging
+  domain: logging-monitoring-detection
+  order: 1
+  label: Logging
+  question: Who produces and stores audit and activity logs?
+- id: monitoring-alerting
+  domain: logging-monitoring-detection
+  order: 2
+  label: Monitoring and alerting
+  question: Who configures monitoring and responds to alerts?
+- id: threat-detection
+  domain: logging-monitoring-detection
+  order: 3
+  label: Threat detection
+  question: Who detects and investigates threats?
+
+- id: data-classification
+  domain: data-classification-protection
+  order: 1
+  label: Data classification
+  question: Who classifies data and applies handling rules?
+- id: retention-deletion
+  domain: data-classification-protection
+  order: 2
+  label: Retention and deletion
+  question: Who sets retention and performs deletion?
+- id: data-residency
+  domain: data-classification-protection
+  order: 3
+  label: Data residency
+  question: Who controls where data is stored?
+
+- id: backup
+  domain: backup-recovery-resilience
+  order: 1
+  label: Backup
+  question: Who configures and verifies backups?
+- id: disaster-recovery-availability
+  domain: backup-recovery-resilience
+  order: 2
+  label: Disaster recovery and availability
+  question: Who designs availability and failover?
+
+- id: segmentation-isolation
+  domain: network-security
+  order: 1
+  label: Segmentation and isolation
+  question: Who isolates tenants and network segments?
+- id: traffic-filtering
+  domain: network-security
+  order: 2
+  label: Traffic filtering
+  question: Who controls which traffic reaches the resource?
+
+- id: governance-risk-compliance
+  domain: governance-risk-compliance
+  order: 1
+  label: Governance and compliance
+  question: Who owns governance and compliance evidence?
+
+- id: physical-security
+  domain: infrastructure-physical-security
+  order: 1
+  label: Physical security
+  question: Who secures the physical infrastructure?
+
+- id: incident-response
+  domain: incident-response
+  order: 1
+  label: Incident response
+  question: Who responds to security incidents?
+
+- id: application-api-security
+  domain: application-api-security
+  order: 1
+  label: Application and API security
+  question: Who secures the application and API layer?
+
+- id: configuration-management
+  domain: configuration-asset-management
+  order: 1
+  label: Configuration and inventory
+  question: Who maintains secure configuration and asset inventory?
+
+- id: prompt-and-data-handling
+  domain: ai-model-security
+  order: 1
+  label: Prompts and data handling
+  question: Who governs prompts and data sent to the model?
+- id: guardrails-and-output-filtering
+  domain: ai-model-security
+  order: 2
+  label: Guardrails and output filtering
+  question: Who configures guardrails and output filtering?
+- id: model-weights-and-safety
+  domain: ai-model-security
+  order: 3
+  label: Model weights and safety
+  question: Who owns model weights and base safety?
+- id: model-output-liability
+  domain: ai-model-security
+  order: 4
+  label: Model output liability
+  question: Who is liable for model output?

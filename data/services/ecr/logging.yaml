@@ -1,0 +1,32 @@
+service: ecr
+control_domain: logging-monitoring-detection
+control: logging
+overall: shared
+responsibility:
+  aws: Integrates with AWS CloudTrail to record Amazon ECR actions as events.
+  customer: Create a trail to retain events beyond the 90-day event history.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/logging-using-cloudtrail.html
+  source_type: aws-doc
+  quote: Amazon ECR is integrated with AWS CloudTrail, a service that provides a record of actions taken by a user, a role, or an AWS service in Amazon ECR.
+  retrieved: '2026-12-02'
+  content_hash: sha256:ecr-logging-1
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/logging-using-cloudtrail.html
+  source_type: aws-doc
+  quote: If you don't configure a trail, you can still view the most recent events in the CloudTrail console in Event history.
+  retrieved: '2026-12-02'
+  content_hash: sha256:ecr-logging-2
+frameworks:
+  nist_800_53:
+  - AU-2
+  - AU-3
+  iso_27001_2022:
+  - A.8.15
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS captures events; the customer configures a trail for ongoing retention.

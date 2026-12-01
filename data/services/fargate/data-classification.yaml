@@ -1,0 +1,26 @@
+service: fargate
+control_domain: data-classification-protection
+control: data-classification
+overall: customer
+responsibility:
+  aws: null
+  customer: Classify the data processed by tasks and avoid secrets in image layers or environment variables.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security.html
+  source_type: aws-doc
+  quote: You are also responsible for other factors including the sensitivity of your data, your company's requirements, and applicable laws and regulations.
+  retrieved: '2026-12-02'
+  content_hash: sha256:fargate-data-classification-1
+frameworks:
+  nist_800_53:
+  - RA-2
+  iso_27001_2022:
+  - A.5.12
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: Classification and handling of task data is the customer's task.

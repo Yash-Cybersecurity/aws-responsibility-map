@@ -1,0 +1,31 @@
+service: ecr
+control_domain: encryption-keys-secrets
+control: encryption-at-rest
+overall: shared
+responsibility:
+  aws: Stores images in Amazon S3 buckets it manages and encrypts them at rest by default with AES-256.
+  customer: Choose SSE-KMS or DSSE-KMS with a KMS key when you need control over the encryption key.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/encryption-at-rest.html
+  source_type: aws-doc
+  quote: By default, Amazon ECR uses server-side encryption with Amazon S3-managed encryption keys which encrypts your data at rest using an AES-256 encryption algorithm.
+  retrieved: '2026-12-02'
+  content_hash: sha256:ecr-encryption-at-rest-1
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/encryption-at-rest.html
+  source_type: aws-doc
+  quote: For more control over the encryption for your Amazon ECR repositories, you can use server-side encryption with KMS keys stored in AWS Key Management Service (AWS KMS).
+  retrieved: '2026-12-02'
+  content_hash: sha256:ecr-encryption-at-rest-2
+frameworks:
+  nist_800_53:
+  - SC-28
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS encrypts images by default; the customer can select a KMS key.

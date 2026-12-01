@@ -1,0 +1,27 @@
+service: fargate
+control_domain: network-security
+control: traffic-filtering
+overall: customer
+responsibility:
+  aws: null
+  customer: Configure VPC, security groups, NACLs and route tables for tasks.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-shared-model.html
+  source_type: aws-doc
+  quote: Network configuration including VPC, NACLs, security groups, and route tables
+  retrieved: '2026-12-02'
+  content_hash: sha256:fargate-traffic-filtering-1
+frameworks:
+  nist_800_53:
+  - SC-7
+  iso_27001_2022:
+  - A.8.20
+  - A.8.22
+  soc2:
+  - CC6.6
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: The customer owns network configuration for Fargate tasks.

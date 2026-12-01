@@ -1,0 +1,31 @@
+service: ecs
+control_domain: encryption-keys-secrets
+control: encryption-in-transit
+overall: shared
+responsibility:
+  aws: Encrypts traffic between supported Nitro instance types by default.
+  customer: Use TLS between clients, load balancers and tasks, and configure network encryption where required.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-network.html
+  source_type: aws-doc
+  quote: 'By default, traffic is automatically encrypted between the following Nitro instance types: C5n, G4, I3en, M5dn, M5n, P3dn, R5dn, and R5n.'
+  retrieved: '2026-12-02'
+  content_hash: sha256:ecs-encryption-in-transit-1
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-network.html
+  source_type: aws-doc
+  quote: You should use network encryption where applicable.
+  retrieved: '2026-12-02'
+  content_hash: sha256:ecs-encryption-in-transit-2
+frameworks:
+  nist_800_53:
+  - SC-8
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS encrypts some host traffic; the customer secures application traffic.

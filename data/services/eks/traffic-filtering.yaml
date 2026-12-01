@@ -1,0 +1,32 @@
+service: eks
+control_domain: network-security
+control: traffic-filtering
+overall: shared
+responsibility:
+  aws: Creates a cluster API server endpoint and the security groups used to reach it.
+  customer: Restrict or disable public endpoint access and configure security group rules.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html
+  source_type: aws-doc
+  quote: When you create a new cluster, Amazon EKS creates an endpoint for the managed Kubernetes API server
+  retrieved: '2026-12-02'
+  content_hash: sha256:eks-traffic-filtering-1
+- url: https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html
+  source_type: aws-doc
+  quote: You can limit the IP addresses that can access your API server from the internet, or completely disable internet access to the API server.
+  retrieved: '2026-12-02'
+  content_hash: sha256:eks-traffic-filtering-2
+frameworks:
+  nist_800_53:
+  - SC-7
+  iso_27001_2022:
+  - A.8.20
+  - A.8.22
+  soc2:
+  - CC6.6
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS creates the endpoint; the customer restricts access to it.

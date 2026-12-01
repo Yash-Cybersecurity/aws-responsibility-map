@@ -1,0 +1,32 @@
+service: ecs
+control_domain: logging-monitoring-detection
+control: logging
+overall: shared
+responsibility:
+  aws: Integrates with AWS CloudTrail to record Amazon ECS API calls as events.
+  customer: Configure the awslogs driver and create a trail to retain events.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/logging-using-cloudtrail.html
+  source_type: aws-doc
+  quote: CloudTrail captures all API calls for Amazon ECS as events.
+  retrieved: '2026-12-02'
+  content_hash: sha256:ecs-logging-1
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/logging-using-cloudtrail.html
+  source_type: aws-doc
+  quote: For an ongoing record of events in your AWS account past 90 days, create a trail or a CloudTrail Lake event data store.
+  retrieved: '2026-12-02'
+  content_hash: sha256:ecs-logging-2
+frameworks:
+  nist_800_53:
+  - AU-2
+  - AU-3
+  iso_27001_2022:
+  - A.8.15
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS captures API events; the customer configures trails and log drivers.

@@ -1,0 +1,31 @@
+service: aurora-postgresql-limitless
+control_domain: vulnerability-patch
+control: patching
+overall: shared
+responsibility:
+  aws: Releases patches that appear as pending maintenance for Limitless clusters.
+  customer: Applies pending patches during the maintenance window it controls.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/limitless-upg.html
+  source_type: aws-doc
+  quote: Patching Aurora PostgreSQL Limitless Database is supported. Patches appear as pending maintenance to be applied during your maintenance window.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-postgresql-limitless-patching-1
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Updates.html
+  source_type: aws-doc
+  quote: You can view or change your maintenance window settings from the AWS Management Console.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-postgresql-limitless-patching-2
+frameworks:
+  nist_800_53:
+  - SI-2
+  iso_27001_2022:
+  - A.8.8
+  soc2:
+  - CC7.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS publishes patches; the customer applies them in its maintenance window.

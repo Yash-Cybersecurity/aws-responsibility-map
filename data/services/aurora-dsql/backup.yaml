@@ -1,0 +1,31 @@
+service: aurora-dsql
+control_domain: backup-recovery-resilience
+control: backup
+overall: shared
+responsibility:
+  aws: Integrates with AWS Backup to provide full cluster backups.
+  customer: Configures backup schedules and retention policies, and restores clusters.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/backup-aurora-dsql.html
+  source_type: aws-doc
+  quote: Amazon Aurora DSQL helps you meet your regulatory compliance and business continuity requirements through integration with AWS Backup
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-dsql-backup-1
+- url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/backup-aurora-dsql.html
+  source_type: aws-doc
+  quote: Establish backup plans for automated, scheduled backups.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-dsql-backup-2
+frameworks:
+  nist_800_53:
+  - CP-9
+  iso_27001_2022:
+  - A.8.13
+  soc2:
+  - A1.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides the backup integration; the customer sets schedules and retention.

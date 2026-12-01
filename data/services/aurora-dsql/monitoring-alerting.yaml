@@ -1,0 +1,31 @@
+service: aurora-dsql
+control_domain: logging-monitoring-detection
+control: monitoring-alerting
+overall: shared
+responsibility:
+  aws: Publishes CloudWatch metrics and Database Insights for Aurora DSQL clusters.
+  customer: Collects monitoring data and configures CloudWatch alarms.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/monitoring-overview.html
+  source_type: aws-doc
+  quote: Amazon CloudWatch monitors your AWS resources and the applications you run on AWS in real time.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-dsql-monitoring-alerting-1
+- url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/best-practices-security-detective.html
+  source_type: aws-doc
+  quote: Using Amazon CloudWatch alarms, you watch a single metric over a time period that you specify.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-dsql-monitoring-alerting-2
+frameworks:
+  nist_800_53:
+  - AU-6
+  iso_27001_2022:
+  - A.8.16
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS publishes the telemetry; the customer collects it and configures alarms.

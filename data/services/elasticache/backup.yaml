@@ -1,0 +1,31 @@
+service: elasticache
+control_domain: backup-recovery-resilience
+control: backup
+overall: shared
+responsibility:
+  aws: Writes cache backups to Amazon S3 for durable storage.
+  customer: Creates snapshots and schedules automatic backups for its caches.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups.html
+  source_type: aws-doc
+  quote: All backups are written to Amazon Simple Storage Service (Amazon S3), which provides durable storage.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elasticache-backup-1
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups.html
+  source_type: aws-doc
+  quote: With ElastiCache, you can manage backups using the AWS Management Console, the AWS Command Line Interface (AWS CLI), and the ElastiCache API.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elasticache-backup-2
+frameworks:
+  nist_800_53:
+  - CP-9
+  iso_27001_2022:
+  - A.8.13
+  soc2:
+  - A1.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS stores the backups; the customer creates and schedules them.

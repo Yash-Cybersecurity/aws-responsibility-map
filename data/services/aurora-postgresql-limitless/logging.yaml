@@ -1,0 +1,32 @@
+service: aurora-postgresql-limitless
+control_domain: logging-monitoring-detection
+control: logging
+overall: shared
+responsibility:
+  aws: Records API activity in CloudTrail and provides database logs.
+  customer: Enables and exports the logs it needs, and configures alarms.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Overview.LoggingAndMonitoring.html
+  source_type: aws-doc
+  quote: CloudTrail provides a record of actions taken by a user, role, or an AWS service in Amazon Aurora.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-postgresql-limitless-logging-1
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Overview.LoggingAndMonitoring.html
+  source_type: aws-doc
+  quote: You can view, download, and watch database logs using the AWS Management Console, AWS CLI, or RDS API.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-postgresql-limitless-logging-2
+frameworks:
+  nist_800_53:
+  - AU-2
+  - AU-3
+  iso_27001_2022:
+  - A.8.15
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS produces the logs; the customer enables exports and sets alarms.

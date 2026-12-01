@@ -1,0 +1,31 @@
+service: aurora-dsql
+control_domain: encryption-keys-secrets
+control: key-management
+overall: shared
+responsibility:
+  aws: Creates, owns and rotates the default AWS owned keys annually.
+  customer: Creates and manages customer managed keys and their key policies.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/data-encryption.html
+  source_type: aws-doc
+  quote: These keys are free to use and rotate annually to protect your account resources.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-dsql-key-management-1
+- url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/data-encryption.html
+  source_type: aws-doc
+  quote: You create, own, and manage customer managed keys in your AWS account.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-dsql-key-management-2
+frameworks:
+  nist_800_53:
+  - SC-12
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS manages the default key; the customer manages any customer managed key.

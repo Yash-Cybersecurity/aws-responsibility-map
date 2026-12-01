@@ -1,0 +1,31 @@
+service: elasticache
+control_domain: vulnerability-patch
+control: patching
+overall: shared
+responsibility:
+  aws: Automatically applies service updates, including critical security updates, to caches.
+  customer: Controls when self-service updates are applied to node-based clusters.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Self-Service-Updates.html
+  source_type: aws-doc
+  quote: ElastiCache automatically monitors your fleet of caches, clusters, and nodes to apply service updates as they become available.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elasticache-patching-1
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Self-Service-Updates.html
+  source_type: aws-doc
+  quote: With self-service updates, you control when and which updates are applied to your node-based clusters.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elasticache-patching-2
+frameworks:
+  nist_800_53:
+  - SI-2
+  iso_27001_2022:
+  - A.8.8
+  soc2:
+  - CC7.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS applies updates automatically; the customer schedules self-service updates.

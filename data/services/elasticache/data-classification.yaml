@@ -1,0 +1,26 @@
+service: elasticache
+control_domain: data-classification-protection
+control: data-classification
+overall: customer
+responsibility:
+  aws: null
+  customer: Classifies and handles the content it stores in the cache.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/data-protection.html
+  source_type: aws-doc
+  quote: You are responsible for maintaining control over your content that is hosted on this infrastructure.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elasticache-data-classification-1
+frameworks:
+  nist_800_53:
+  - RA-2
+  iso_27001_2022:
+  - A.5.12
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: The customer controls and classifies its own cached content.

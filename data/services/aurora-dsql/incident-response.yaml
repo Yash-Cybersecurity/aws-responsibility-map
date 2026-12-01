@@ -1,0 +1,34 @@
+service: aurora-dsql
+control_domain: incident-response
+control: incident-response
+overall: shared
+responsibility:
+  aws: Responds to incidents affecting the Aurora DSQL service itself.
+  customer: Responds to incidents on its side of the shared responsibility model.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/incident-response.html
+  source_type: aws-doc
+  quote: AWS is responsible for any incident response with respect to the Amazon Aurora DSQL service itself.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-dsql-incident-response-1
+- url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/incident-response.html
+  source_type: aws-doc
+  quote: you're responsible for incident response on your side of the shared responsibility model.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-dsql-incident-response-2
+frameworks:
+  nist_800_53:
+  - IR-4
+  - IR-6
+  iso_27001_2022:
+  - A.5.24
+  - A.5.26
+  soc2:
+  - CC7.4
+  - CC7.5
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS owns service incidents; the customer owns incident response in its account.

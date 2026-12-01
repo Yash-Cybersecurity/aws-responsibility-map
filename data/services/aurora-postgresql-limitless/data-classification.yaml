@@ -1,0 +1,26 @@
+service: aurora-postgresql-limitless
+control_domain: data-classification-protection
+control: data-classification
+overall: customer
+responsibility:
+  aws: null
+  customer: Classifies its data and applies handling rules and access controls.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.html
+  source_type: aws-doc
+  quote: You are also responsible for other factors including the sensitivity of your data, your organization's requirements, and applicable laws and regulations.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-postgresql-limitless-data-classification-1
+frameworks:
+  nist_800_53:
+  - RA-2
+  iso_27001_2022:
+  - A.5.12
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: The customer determines the sensitivity and handling of its own data.

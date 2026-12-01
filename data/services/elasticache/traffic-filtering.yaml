@@ -1,0 +1,32 @@
+service: elasticache
+control_domain: network-security
+control: traffic-filtering
+overall: shared
+responsibility:
+  aws: Provides VPC security groups that control access to a cache.
+  customer: Configures security group rules that allow only intended sources to reach the cache.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/VPCs.html
+  source_type: aws-doc
+  quote: You can also add a cluster to the virtual network, and control access to the cluster by using Amazon VPC security groups.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elasticache-traffic-filtering-1
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/internetwork-traffic-privacy.html
+  source_type: aws-doc
+  quote: For ElastiCache Serverless caches with a public endpoint, connections are secured with IAM authentication and TLS 1.3 instead of Amazon Virtual Private Cloud (Amazon VPC) security groups.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elasticache-traffic-filtering-2
+frameworks:
+  nist_800_53:
+  - SC-7
+  iso_27001_2022:
+  - A.8.20
+  - A.8.22
+  soc2:
+  - CC6.6
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS supplies security groups and public-endpoint controls; the customer writes rules.

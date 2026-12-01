@@ -1,0 +1,32 @@
+service: elasticache
+control_domain: network-security
+control: segmentation-isolation
+overall: shared
+responsibility:
+  aws: Provides Amazon VPC networking for caches and VPC endpoints.
+  customer: Adds caches to its VPC and controls access with VPC security groups.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/VPCs.html
+  source_type: aws-doc
+  quote: The Amazon Virtual Private Cloud (Amazon VPC) service defines a virtual network that closely resembles a traditional data center.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elasticache-segmentation-isolation-1
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/VPCs.html
+  source_type: aws-doc
+  quote: You can also add a cluster to the virtual network, and control access to the cluster by using Amazon VPC security groups.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elasticache-segmentation-isolation-2
+frameworks:
+  nist_800_53:
+  - SC-7
+  iso_27001_2022:
+  - A.8.20
+  - A.8.22
+  soc2:
+  - CC6.6
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides VPC networking; the customer places and isolates the cache.

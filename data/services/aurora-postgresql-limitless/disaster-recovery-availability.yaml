@@ -1,0 +1,31 @@
+service: aurora-postgresql-limitless
+control_domain: backup-recovery-resilience
+control: disaster-recovery-availability
+overall: shared
+responsibility:
+  aws: Places shard group nodes in the Availability Zones available to the DB cluster.
+  customer: Configures compute redundancy and a DB subnet group that spans at least three AZs.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/limitless-reqs-limits.html
+  source_type: aws-doc
+  quote: When creating a shard group, or when adding new shard group nodes (shards or routers), those nodes are created in one of the Availability Zones (AZs) available to the DB cluster.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-postgresql-limitless-disaster-recovery-availability-1
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/limitless-reqs-limits.html
+  source_type: aws-doc
+  quote: If you use a compute redundancy of 2 (two compute standbys for the DB shard group), make sure that your DB subnet group has at least three AZs.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-postgresql-limitless-disaster-recovery-availability-2
+frameworks:
+  nist_800_53:
+  - CP-10
+  iso_27001_2022:
+  - A.8.13
+  soc2:
+  - A1.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS places nodes across AZs; the customer configures redundancy and subnet spread.

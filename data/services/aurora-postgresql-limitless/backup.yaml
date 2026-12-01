@@ -1,0 +1,31 @@
+service: aurora-postgresql-limitless
+control_domain: backup-recovery-resilience
+control: backup
+overall: shared
+responsibility:
+  aws: Includes DB shard group data in continuous and automated backups.
+  customer: Takes manual DB cluster snapshots and restores clusters when needed.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/limitless-bak.html
+  source_type: aws-doc
+  quote: Continuous backups include data from the DB shard group.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-postgresql-limitless-backup-1
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/limitless-bak.html
+  source_type: aws-doc
+  quote: You create an Aurora PostgreSQL Limitless Database DB cluster snapshot in the same way as for a standard Aurora DB cluster
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-postgresql-limitless-backup-2
+frameworks:
+  nist_800_53:
+  - CP-9
+  iso_27001_2022:
+  - A.8.13
+  soc2:
+  - A1.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS runs continuous backups; the customer takes snapshots and restores.

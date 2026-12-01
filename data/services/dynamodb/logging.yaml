@@ -1,0 +1,28 @@
+service: dynamodb
+control_domain: logging-monitoring-detection
+control: logging
+overall: shared
+responsibility:
+  aws: "Records DynamoDB API calls in CloudTrail."
+  customer: "Create a trail to retain events, and enable data-plane logging when required."
+  model_provider: null
+sources:
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/logging-using-cloudtrail.html
+    source_type: aws-doc
+    quote: "CloudTrail captures all API calls for DynamoDB as events."
+    retrieved: "2026-12-02"
+    content_hash: "sha256:ddb-logging"
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/logging-using-cloudtrail.html
+    source_type: aws-doc
+    quote: "If you create a trail, you can enable continuous delivery of CloudTrail events to an Amazon S3 bucket, including events for DynamoDB."
+    retrieved: "2026-12-02"
+    content_hash: "sha256:ddb-logging-trail"
+frameworks:
+  nist_800_53: [AU-2, AU-3]
+  iso_27001_2022: [A.8.15]
+  soc2: [CC7.2]
+review:
+  status: draft
+  reviewed_on: "2026-12-02"
+  confidence: high
+  rationale: "AWS captures API events; customer configures trails and data-plane logging."

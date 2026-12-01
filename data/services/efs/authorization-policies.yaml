@@ -1,0 +1,28 @@
+service: efs
+control_domain: identity-access
+control: authorization-policies
+overall: shared
+responsibility:
+  aws: "Provides IAM and EFS file system policies for access control."
+  customer: "Create identity-based and file system policies with least-privilege NFS access."
+  model_provider: null
+sources:
+  - url: https://docs.aws.amazon.com/efs/latest/ug/security-iam.html
+    source_type: aws-doc
+    quote: "IAM administrators control who can be authenticated (signed in) and authorized (have permissions) to use Amazon EFS resources."
+    retrieved: "2026-12-02"
+    content_hash: "sha256:efs-iam"
+  - url: https://docs.aws.amazon.com/efs/latest/ug/security-iam.html
+    source_type: aws-doc
+    quote: "You control access in AWS by creating policies and attaching them to AWS identities or resources."
+    retrieved: "2026-12-02"
+    content_hash: "sha256:efs-policies"
+frameworks:
+  nist_800_53: [AC-2, AC-3, AC-6]
+  iso_27001_2022: [A.5.15, A.5.16, A.5.18]
+  soc2: [CC6.1, CC6.2, CC6.3]
+review:
+  status: draft
+  reviewed_on: "2026-12-02"
+  confidence: high
+  rationale: "AWS provides IAM and file system policies; customer writes the policies."

@@ -1,0 +1,23 @@
+service: efs
+control_domain: encryption-keys-secrets
+control: encryption-in-transit
+overall: shared
+responsibility:
+  aws: "Provides TLS endpoints and the EFS mount helper to establish encrypted connections."
+  customer: "Mount the file system with the TLS option, or attach a policy that denies non-TLS access."
+  model_provider: null
+sources:
+  - url: https://docs.aws.amazon.com/efs/latest/ug/encryption-in-transit.html
+    source_type: aws-doc
+    quote: "When encryption of data in transit is declared as a mount option for your EFS file system, Amazon EFS establishes a secure TLS connection"
+    retrieved: "2026-12-02"
+    content_hash: "sha256:efs-enc-transit"
+frameworks:
+  nist_800_53: [SC-8]
+  iso_27001_2022: [A.8.24]
+  soc2: [CC6.1]
+review:
+  status: draft
+  reviewed_on: "2026-12-02"
+  confidence: high
+  rationale: "AWS provides TLS; customer enables it per mount or enforces it with a policy."

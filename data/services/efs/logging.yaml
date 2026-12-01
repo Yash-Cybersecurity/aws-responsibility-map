@@ -1,0 +1,23 @@
+service: efs
+control_domain: logging-monitoring-detection
+control: logging
+overall: shared
+responsibility:
+  aws: "Provides AWS CloudTrail integration that records EFS API calls as events."
+  customer: "Create a trail to retain CloudTrail events, or review recent events in event history."
+  model_provider: null
+sources:
+  - url: https://docs.aws.amazon.com/efs/latest/ug/logging-using-cloudtrail.html
+    source_type: aws-doc
+    quote: "CloudTrail captures all API calls for Amazon EFS as events, including calls from the Amazon EFS console and from code calls to Amazon EFS API operations."
+    retrieved: "2026-12-02"
+    content_hash: "sha256:efs-logging"
+frameworks:
+  nist_800_53: [AU-2, AU-3]
+  iso_27001_2022: [A.8.15]
+  soc2: [CC7.2]
+review:
+  status: draft
+  reviewed_on: "2026-12-02"
+  confidence: high
+  rationale: "AWS captures events; customer configures a trail for ongoing retention."

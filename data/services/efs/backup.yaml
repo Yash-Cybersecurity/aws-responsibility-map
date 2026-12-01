@@ -1,0 +1,23 @@
+service: efs
+control_domain: backup-recovery-resilience
+control: backup
+overall: shared
+responsibility:
+  aws: "Integrates with AWS Backup and enables a default backup plan for file systems created in the console."
+  customer: "Configure backup plans, retention and restore testing, and enable backups for CLI or API-created file systems."
+  model_provider: null
+sources:
+  - url: https://docs.aws.amazon.com/efs/latest/ug/awsbackup.html
+    source_type: aws-doc
+    quote: "File systems that you create using the Amazon EFS console are automatically backed up by AWS Backup by default."
+    retrieved: "2026-12-02"
+    content_hash: "sha256:efs-backup"
+frameworks:
+  nist_800_53: [CP-9]
+  iso_27001_2022: [A.8.13]
+  soc2: [A1.2]
+review:
+  status: draft
+  reviewed_on: "2026-12-02"
+  confidence: high
+  rationale: "AWS Backup runs the jobs; customer owns plan, retention and restore testing."

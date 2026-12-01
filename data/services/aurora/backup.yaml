@@ -1,0 +1,23 @@
+service: aurora
+control_domain: backup-recovery-resilience
+control: backup
+overall: shared
+responsibility:
+  aws: "Runs continuous incremental backups and stores them in Amazon S3."
+  customer: "Set the backup retention period and take snapshots for retention beyond it."
+  model_provider: null
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Backups.html
+    source_type: aws-doc
+    quote: "Aurora backs up your cluster volume automatically and retains restore data for the length of the backup retention period."
+    retrieved: "2026-12-02"
+    content_hash: "sha256:aurora-backup"
+frameworks:
+  nist_800_53: [CP-9]
+  iso_27001_2022: [A.8.13]
+  soc2: [A1.2]
+review:
+  status: draft
+  reviewed_on: "2026-12-02"
+  confidence: high
+  rationale: "Aurora runs backups; customer owns retention and extra snapshots."

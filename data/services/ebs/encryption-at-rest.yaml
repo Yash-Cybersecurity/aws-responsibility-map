@@ -1,0 +1,23 @@
+service: ebs
+control_domain: encryption-keys-secrets
+control: encryption-at-rest
+overall: shared
+responsibility:
+  aws: "Provides Amazon EBS encryption for volumes and snapshots using AWS KMS keys."
+  customer: "Enable encryption by default or when creating each volume, and choose the KMS key."
+  model_provider: null
+sources:
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html
+    source_type: aws-doc
+    quote: "Amazon EBS encryption uses AWS KMS keys when creating encrypted volumes and snapshots."
+    retrieved: "2026-12-02"
+    content_hash: "sha256:ebs-enc-rest"
+frameworks:
+  nist_800_53: [SC-28]
+  iso_27001_2022: [A.8.24]
+  soc2: [CC6.1]
+review:
+  status: draft
+  reviewed_on: "2026-12-02"
+  confidence: high
+  rationale: "AWS provides encryption; customer enables it and selects the key."

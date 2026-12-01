@@ -1,0 +1,23 @@
+service: efs
+control_domain: encryption-keys-secrets
+control: key-management
+overall: shared
+responsibility:
+  aws: "Manages the AWS managed key aws/elasticfilesystem for metadata and default file data encryption."
+  customer: "Choose a customer managed KMS key, configure its key policy and enable rotation."
+  model_provider: null
+sources:
+  - url: https://docs.aws.amazon.com/efs/latest/ug/EFSKMS.html
+    source_type: aws-doc
+    quote: "Amazon EFS integrates with AWS Key Management Service (AWS KMS) for key management."
+    retrieved: "2026-12-02"
+    content_hash: "sha256:efs-key-mgmt"
+frameworks:
+  nist_800_53: [SC-12]
+  iso_27001_2022: [A.8.24]
+  soc2: [CC6.1]
+review:
+  status: draft
+  reviewed_on: "2026-12-02"
+  confidence: high
+  rationale: "AWS runs KMS and the default key; customer can supply and manage a CMK."

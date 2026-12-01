@@ -1,0 +1,23 @@
+service: ebs
+control_domain: data-classification-protection
+control: data-classification
+overall: customer
+responsibility:
+  aws: null
+  customer: "Classify data stored on volumes and apply handling rules; avoid putting sensitive data in tags."
+  model_provider: null
+sources:
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/data-protection.html
+    source_type: aws-doc
+    quote: "You are responsible for maintaining control over your content that is hosted on this infrastructure."
+    retrieved: "2026-12-02"
+    content_hash: "sha256:ebs-data-class"
+frameworks:
+  nist_800_53: [RA-2]
+  iso_27001_2022: [A.5.12]
+  soc2: [CC6.1]
+review:
+  status: draft
+  reviewed_on: "2026-12-02"
+  confidence: high
+  rationale: "Classification of the customer's own data is always the customer's task."

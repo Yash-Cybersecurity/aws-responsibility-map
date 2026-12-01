@@ -1,0 +1,32 @@
+service: elb
+control_domain: encryption-keys-secrets
+control: certificates
+overall: shared
+responsibility:
+  aws: Provides AWS Certificate Manager to issue and deploy certificates on load balancers.
+  customer: Request, renew, or replace the certificates used by each secure listener before they expire.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/https-listener-certificates.html
+  source_type: aws-doc
+  quote: We recommend that you create certificates for your load balancer using AWS Certificate Manager (ACM).
+  retrieved: '2026-12-02'
+  content_hash: sha256:elb-certificates-1
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/https-listener-certificates.html
+  source_type: aws-doc
+  quote: You must ensure that you renew or replace each certificate for your load balancer before its validity period ends.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elb-certificates-2
+frameworks:
+  nist_800_53:
+  - SC-12
+  - SC-17
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides ACM and deployment; the customer owns certificate lifecycle.

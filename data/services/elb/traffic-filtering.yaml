@@ -1,0 +1,32 @@
+service: elb
+control_domain: network-security
+control: traffic-filtering
+overall: shared
+responsibility:
+  aws: Creates internet-facing or internal load balancers inside a VPC.
+  customer: Configure security groups so load balancers and targets accept traffic only from the intended clients.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/infrastructure-security.html
+  source_type: aws-doc
+  quote: When you create a load balancer in a VPC, it can be either internet-facing or internal.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elb-traffic-filtering-1
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/infrastructure-security.html
+  source_type: aws-doc
+  quote: Configure the security groups for your Application Load Balancers and Classic Load Balancers to accept traffic only from specific clients.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elb-traffic-filtering-2
+frameworks:
+  nist_800_53:
+  - SC-7
+  iso_27001_2022:
+  - A.8.20
+  - A.8.22
+  soc2:
+  - CC6.6
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides the load balancer and security group integration; the customer writes the rules.

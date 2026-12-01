@@ -1,0 +1,28 @@
+service: shield
+control_domain: incident-response
+control: incident-response
+overall: shared
+responsibility:
+  aws: Provides the Shield Response Team to assist during a DDoS attack.
+  customer: Contact the SRT during an attack and work with them on custom mitigations.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary-capabilities.html
+  source_type: aws-doc
+  quote: As an AWS Shield Advanced customer, you can contact the SRT at any time for assistance during a DDoS attack that affects the availability of your application.
+  retrieved: '2026-12-02'
+  content_hash: sha256:shield-incident-response-1
+frameworks:
+  nist_800_53:
+  - IR-4
+  iso_27001_2022:
+  - A.5.24
+  - A.5.26
+  soc2:
+  - CC7.3
+  - CC7.4
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS operates the SRT; the customer engages it during an attack.

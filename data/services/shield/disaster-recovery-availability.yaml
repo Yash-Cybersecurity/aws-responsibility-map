@@ -1,0 +1,31 @@
+service: shield
+control_domain: backup-recovery-resilience
+control: disaster-recovery-availability
+overall: shared
+responsibility:
+  aws: Provides DDoS detection and mitigation for applications running on AWS.
+  customer: Design the application architecture for the level of DDoS resiliency it needs.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/ddos-standard-summary.html
+  source_type: aws-doc
+  quote: Shield provides DDoS detection and mitigation benefits for all applications running on AWS
+  retrieved: '2026-12-02'
+  content_hash: sha256:shield-disaster-recovery-availability-1
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/ddos-standard-summary.html
+  source_type: aws-doc
+  quote: the decisions that you make when you design your application architecture will influence your level of DDoS resiliency.
+  retrieved: '2026-12-02'
+  content_hash: sha256:shield-disaster-recovery-availability-2
+frameworks:
+  nist_800_53:
+  - CP-10
+  iso_27001_2022:
+  - A.8.13
+  soc2:
+  - A1.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS mitigates attacks; the customer designs for resilience.

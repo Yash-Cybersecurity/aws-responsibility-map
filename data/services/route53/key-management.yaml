@@ -1,0 +1,26 @@
+service: route53
+control_domain: encryption-keys-secrets
+control: key-management
+overall: shared
+responsibility:
+  aws: Manages zone-signing keys for DNSSEC signing.
+  customer: Manage the key-signing key, including rotating it, using an asymmetric customer managed key in AWS KMS.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-configuring-dnssec.html
+  source_type: aws-doc
+  quote: You are responsible for KSK management, which includes rotating it if needed. ZSK management is performed by Route 53.
+  retrieved: '2026-12-02'
+  content_hash: sha256:route53-key-management-1
+frameworks:
+  nist_800_53:
+  - SC-12
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: Route 53 manages ZSKs; the customer owns and rotates the KSK.

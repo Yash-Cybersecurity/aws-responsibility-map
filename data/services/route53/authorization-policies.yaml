@@ -1,0 +1,32 @@
+service: route53
+control_domain: identity-access
+control: authorization-policies
+overall: shared
+responsibility:
+  aws: Provides AWS Identity and Access Management for Route 53 resources.
+  customer: Write IAM policies that control who can register domains, change records, and manage hosted zones.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/security-iam.html
+  source_type: aws-doc
+  quote: AWS Identity and Access Management (IAM) requires you to authenticate that you're an approved AWS user.
+  retrieved: '2026-12-02'
+  content_hash: sha256:route53-authorization-policies-1
+frameworks:
+  nist_800_53:
+  - AC-2
+  - AC-3
+  - AC-6
+  iso_27001_2022:
+  - A.5.15
+  - A.5.16
+  - A.5.18
+  soc2:
+  - CC6.1
+  - CC6.2
+  - CC6.3
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides IAM; the customer writes the policies.

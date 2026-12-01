@@ -1,0 +1,26 @@
+service: shield
+control_domain: application-api-security
+control: application-api-security
+overall: shared
+responsibility:
+  aws: Provides automatic application layer DDoS mitigation through Shield Advanced.
+  customer: Configure automatic mitigation to count or block the requests that are part of an attack.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary-capabilities.html
+  source_type: aws-doc
+  quote: You can configure Shield Advanced to respond automatically to mitigate application layer (layer 7) attacks against your protected resources.
+  retrieved: '2026-12-02'
+  content_hash: sha256:shield-application-api-security-1
+frameworks:
+  nist_800_53:
+  - SI-7
+  iso_27001_2022:
+  - A.8.26
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides automatic mitigation; the customer configures its response.

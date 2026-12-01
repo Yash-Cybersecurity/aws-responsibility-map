@@ -1,0 +1,32 @@
+service: route53
+control_domain: logging-monitoring-detection
+control: logging
+overall: shared
+responsibility:
+  aws: Provides public DNS query logging for hosted zones.
+  customer: Configure query logging and choose the CloudWatch Logs log group that receives the logs.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/query-logs.html
+  source_type: aws-doc
+  quote: You can configure Amazon Route 53 to log information about the public DNS queries that Route 53 receives
+  retrieved: '2026-12-02'
+  content_hash: sha256:route53-logging-1
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/query-logs.html
+  source_type: aws-doc
+  quote: After you configure query logging, Route 53 will send logs to CloudWatch Logs.
+  retrieved: '2026-12-02'
+  content_hash: sha256:route53-logging-2
+frameworks:
+  nist_800_53:
+  - AU-2
+  - AU-3
+  iso_27001_2022:
+  - A.8.15
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides query logging; the customer configures it and owns the log group.

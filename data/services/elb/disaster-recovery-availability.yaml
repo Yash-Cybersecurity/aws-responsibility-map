@@ -1,0 +1,31 @@
+service: elb
+control_domain: backup-recovery-resilience
+control: disaster-recovery-availability
+overall: shared
+responsibility:
+  aws: Distributes incoming traffic across multiple instances in one or more Availability Zones.
+  customer: Specify the subnets and Availability Zones where the load balancer nodes are placed.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/disaster-recovery-resiliency.html
+  source_type: aws-doc
+  quote: Distributes incoming traffic across multiple instances in a single Availability Zone or multiple Availability Zones.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elb-disaster-recovery-availability-1
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/infrastructure-security.html
+  source_type: aws-doc
+  quote: When you create a load balancer, you can specify one or more subnets for the load balancer nodes.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elb-disaster-recovery-availability-2
+frameworks:
+  nist_800_53:
+  - CP-10
+  iso_27001_2022:
+  - A.8.13
+  soc2:
+  - A1.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides multi-AZ distribution; the customer chooses subnets and targets.

@@ -1,0 +1,23 @@
+service: ebs
+control_domain: encryption-keys-secrets
+control: encryption-in-transit
+overall: shared
+responsibility:
+  aws: "Encrypts traffic between an instance and its attached EBS volume when the volume is encrypted."
+  customer: "Enable EBS encryption and use TLS for application traffic you send over the network."
+  model_provider: null
+sources:
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/data-protection.html
+    source_type: aws-doc
+    quote: "Encryption operations occur on the servers that host EC2 instances, ensuring the security of both data-at-rest and data-in-transit between an instance and its attached EBS storage."
+    retrieved: "2026-12-02"
+    content_hash: "sha256:ebs-enc-transit"
+frameworks:
+  nist_800_53: [SC-8]
+  iso_27001_2022: [A.8.24]
+  soc2: [CC6.1]
+review:
+  status: draft
+  reviewed_on: "2026-12-02"
+  confidence: medium
+  rationale: "AWS encrypts volume traffic; customer enables encryption and secures its own network traffic."

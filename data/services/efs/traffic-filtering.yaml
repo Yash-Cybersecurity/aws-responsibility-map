@@ -1,0 +1,23 @@
+service: efs
+control_domain: network-security
+control: traffic-filtering
+overall: shared
+responsibility:
+  aws: "Provides VPC security groups, network ACLs and mount-target network isolation."
+  customer: "Configure security group and network ACL rules that allow NFS port 2049 only from intended clients."
+  model_provider: null
+sources:
+  - url: https://docs.aws.amazon.com/efs/latest/ug/NFS-access-control-efs.html
+    source_type: aws-doc
+    quote: "You can control access by NFS clients to Amazon EFS file systems using network layer security and EFS file system policies."
+    retrieved: "2026-12-02"
+    content_hash: "sha256:efs-network"
+frameworks:
+  nist_800_53: [SC-7]
+  iso_27001_2022: [A.8.20, A.8.22]
+  soc2: [CC6.6]
+review:
+  status: draft
+  reviewed_on: "2026-12-02"
+  confidence: high
+  rationale: "AWS supplies the network controls; customer writes the security group and ACL rules."

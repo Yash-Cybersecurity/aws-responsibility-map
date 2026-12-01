@@ -1,0 +1,23 @@
+service: dynamodb
+control_domain: backup-recovery-resilience
+control: backup
+overall: shared
+responsibility:
+  aws: "Runs on-demand backups and point-in-time recovery and stores backups encrypted."
+  customer: "Create on-demand backups or enable PITR and set the recovery period for each table."
+  model_provider: null
+sources:
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Backup-and-Restore.html
+    source_type: aws-doc
+    quote: "DynamoDB offers on-demand backups and point-in-time recovery (PITR) backups to help protect your DynamoDB data from disaster events and offers data archiving for long-term retention."
+    retrieved: "2026-12-02"
+    content_hash: "sha256:ddb-backup"
+frameworks:
+  nist_800_53: [CP-9]
+  iso_27001_2022: [A.8.13]
+  soc2: [A1.2]
+review:
+  status: draft
+  reviewed_on: "2026-12-02"
+  confidence: high
+  rationale: "AWS runs the backup features; customer enables them and sets retention."

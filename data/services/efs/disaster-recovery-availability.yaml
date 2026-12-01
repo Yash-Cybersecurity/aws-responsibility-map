@@ -1,0 +1,23 @@
+service: efs
+control_domain: backup-recovery-resilience
+control: disaster-recovery-availability
+overall: shared
+responsibility:
+  aws: "Runs file systems that are resilient to Availability Zone failures and provides mount targets per AZ."
+  customer: "Create mount targets in multiple AZs and use replication for cross-Region recovery."
+  model_provider: null
+sources:
+  - url: https://docs.aws.amazon.com/efs/latest/ug/disaster-recovery-resiliency.html
+    source_type: aws-doc
+    quote: "Amazon EFS file systems are resilient to one or more Availability Zone failures within an AWS Region."
+    retrieved: "2026-12-02"
+    content_hash: "sha256:efs-dr"
+frameworks:
+  nist_800_53: [CP-10]
+  iso_27001_2022: [A.8.13]
+  soc2: [A1.2]
+review:
+  status: draft
+  reviewed_on: "2026-12-02"
+  confidence: medium
+  rationale: "AWS provides AZ resilience; customer chooses mount targets and replication topology."

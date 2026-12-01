@@ -1,0 +1,23 @@
+service: dynamodb
+control_domain: backup-recovery-resilience
+control: disaster-recovery-availability
+overall: shared
+responsibility:
+  aws: "Replicates data across three Availability Zones in a Region."
+  customer: "Use global tables and restore procedures to design multi-Region recovery."
+  model_provider: null
+sources:
+  - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/disaster-recovery-resiliency.html
+    source_type: aws-doc
+    quote: "Amazon DynamoDB automatically replicates your data across three Availability Zones in a Region, providing built-in high durability and a 99.99% availability SLA."
+    retrieved: "2026-12-02"
+    content_hash: "sha256:ddb-dr"
+frameworks:
+  nist_800_53: [CP-10]
+  iso_27001_2022: [A.8.13]
+  soc2: [A1.2]
+review:
+  status: draft
+  reviewed_on: "2026-12-02"
+  confidence: medium
+  rationale: "AWS provides AZ replication; customer chooses multi-Region topology and restores."

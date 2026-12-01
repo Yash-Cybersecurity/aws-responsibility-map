@@ -1,0 +1,28 @@
+service: ebs
+control_domain: backup-recovery-resilience
+control: backup
+overall: shared
+responsibility:
+  aws: "Provides EBS snapshots and stores snapshot data in Amazon S3, replicated across Availability Zones."
+  customer: "Create snapshots on a regular basis or automate them with Data Lifecycle Manager or AWS Backup."
+  model_provider: null
+sources:
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html
+    source_type: aws-doc
+    quote: "AWS does not automatically back up the data stored on your EBS volumes."
+    retrieved: "2026-12-02"
+    content_hash: "sha256:ebs-backup-customer"
+  - url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html
+    source_type: aws-doc
+    quote: "Snapshot data is automatically replicated across all Availability Zones in the Region."
+    retrieved: "2026-12-02"
+    content_hash: "sha256:ebs-backup-aws"
+frameworks:
+  nist_800_53: [CP-9]
+  iso_27001_2022: [A.8.13]
+  soc2: [A1.2]
+review:
+  status: draft
+  reviewed_on: "2026-12-02"
+  confidence: high
+  rationale: "AWS runs the snapshot mechanism and replication; customer schedules and verifies backups."

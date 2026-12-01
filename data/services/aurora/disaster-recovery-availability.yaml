@@ -1,0 +1,23 @@
+service: aurora
+control_domain: backup-recovery-resilience
+control: disaster-recovery-availability
+overall: shared
+responsibility:
+  aws: "Stores cluster data across multiple Availability Zones and supports automatic failover."
+  customer: "Create Aurora Replicas across AZs and design cross-Region recovery."
+  model_provider: null
+sources:
+  - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/disaster-recovery-resiliency.html
+    source_type: aws-doc
+    quote: "Aurora stores copies of the data in a DB cluster across multiple Availability Zones in a single AWS Region."
+    retrieved: "2026-12-02"
+    content_hash: "sha256:aurora-dr"
+frameworks:
+  nist_800_53: [CP-10]
+  iso_27001_2022: [A.8.13]
+  soc2: [A1.2]
+review:
+  status: draft
+  reviewed_on: "2026-12-02"
+  confidence: medium
+  rationale: "AWS provides multi-AZ storage; customer chooses replicas and cross-Region design."

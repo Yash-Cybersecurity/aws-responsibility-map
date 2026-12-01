@@ -1,0 +1,27 @@
+service: fargate
+control_domain: logging-monitoring-detection
+control: logging
+overall: shared
+responsibility:
+  aws: Provides CloudWatch Logs integration through the awslogs log driver.
+  customer: Configure the awslogs log driver and retain the logs.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_cloudwatch_logs.html
+  source_type: aws-doc
+  quote: Monitor, store, and access the log files from the containers in your Amazon ECS tasks by specifying the awslogs log driver in your task definitions.
+  retrieved: '2026-12-02'
+  content_hash: sha256:fargate-logging-1
+frameworks:
+  nist_800_53:
+  - AU-2
+  - AU-3
+  iso_27001_2022:
+  - A.8.15
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS supplies CloudWatch Logs; the customer configures and retains logs.

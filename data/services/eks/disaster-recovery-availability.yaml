@@ -1,0 +1,26 @@
+service: eks
+control_domain: backup-recovery-resilience
+control: disaster-recovery-availability
+overall: shared
+responsibility:
+  aws: Runs and scales the Kubernetes control plane across multiple Availability Zones.
+  customer: Design multi-AZ node groups and test failover.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/eks/latest/userguide/disaster-recovery-resiliency.html
+  source_type: aws-doc
+  quote: Amazon EKS runs and scales the Kubernetes control plane across multiple AWS Availability Zones to ensure high availability.
+  retrieved: '2026-12-02'
+  content_hash: sha256:eks-disaster-recovery-availability-1
+frameworks:
+  nist_800_53:
+  - CP-10
+  iso_27001_2022:
+  - A.8.13
+  soc2:
+  - A1.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides control plane high availability; the customer designs node and workload failover.

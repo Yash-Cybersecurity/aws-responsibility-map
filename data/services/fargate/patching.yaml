@@ -1,0 +1,26 @@
+service: fargate
+control_domain: vulnerability-patch
+control: patching
+overall: aws
+responsibility:
+  aws: Provisions and patches the Fargate infrastructure and retires tasks on vulnerable platform revisions.
+  customer: null
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html
+  source_type: aws-doc
+  quote: A new task that runs on Fargate always runs on the latest revision of a platform version, ensuring that tasks are always started on secure and patched infrastructure.
+  retrieved: '2026-12-02'
+  content_hash: sha256:fargate-patching-1
+frameworks:
+  nist_800_53:
+  - SI-2
+  iso_27001_2022:
+  - A.8.8
+  soc2:
+  - CC7.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: Fargate patches its platform and retires vulnerable tasks.

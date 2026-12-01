@@ -1,0 +1,31 @@
+service: ecs
+control_domain: vulnerability-patch
+control: patching
+overall: shared
+responsibility:
+  aws: Patches Fargate platform versions and retires tasks running on vulnerable revisions.
+  customer: Patch the EC2 instance AMI and the container instances.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-shared-model.html
+  source_type: aws-doc
+  quote: Fargate will provision and patch the infrastructure upon which customer workloads run.
+  retrieved: '2026-12-02'
+  content_hash: sha256:ecs-patching-1
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-shared-model.html
+  source_type: aws-doc
+  quote: The EC2 instance AMI, including patching and hardening.
+  retrieved: '2026-12-02'
+  content_hash: sha256:ecs-patching-2
+frameworks:
+  nist_800_53:
+  - SI-2
+  iso_27001_2022:
+  - A.8.8
+  soc2:
+  - CC7.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: Fargate patches its platform; the customer patches EC2 launch-type hosts.

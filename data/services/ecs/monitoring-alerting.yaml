@@ -1,0 +1,26 @@
+service: ecs
+control_domain: logging-monitoring-detection
+control: monitoring-alerting
+overall: shared
+responsibility:
+  aws: Provides CloudWatch metrics, alarms and Container Insights for Amazon ECS.
+  customer: Configure CloudWatch alarms and respond to them.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_cloudwatch_logs.html
+  source_type: aws-doc
+  quote: 'You can use the following automated monitoring tools to watch Amazon ECS and report when something is wrong:'
+  retrieved: '2026-12-02'
+  content_hash: sha256:ecs-monitoring-alerting-1
+frameworks:
+  nist_800_53:
+  - AU-6
+  iso_27001_2022:
+  - A.8.16
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS supplies the monitoring tools; the customer sets thresholds and responds.

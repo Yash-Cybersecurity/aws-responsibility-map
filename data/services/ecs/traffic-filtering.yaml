@@ -1,0 +1,27 @@
+service: ecs
+control_domain: network-security
+control: traffic-filtering
+overall: shared
+responsibility:
+  aws: Provides VPC security groups and task networking that attach an elastic network interface to each task.
+  customer: Configure security group rules to control inbound and outbound traffic to tasks.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-network.html
+  source_type: aws-doc
+  quote: The security group acts as a virtual firewall that you can use to control inbound and outbound traffic.
+  retrieved: '2026-12-02'
+  content_hash: sha256:ecs-traffic-filtering-1
+frameworks:
+  nist_800_53:
+  - SC-7
+  iso_27001_2022:
+  - A.8.20
+  - A.8.22
+  soc2:
+  - CC6.6
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides the network controls; the customer writes the security group rules.

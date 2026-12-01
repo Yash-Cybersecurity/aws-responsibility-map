@@ -1,0 +1,32 @@
+service: ecs
+control_domain: identity-access
+control: authorization-policies
+overall: shared
+responsibility:
+  aws: Provides IAM to authenticate and authorize access to Amazon ECS resources.
+  customer: Write IAM policies and task roles that grant least-privilege access.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-iam.html
+  source_type: aws-doc
+  quote: IAM administrators control who can be authenticated (signed in) and authorized (have permissions) to use Amazon ECS resources.
+  retrieved: '2026-12-02'
+  content_hash: sha256:ecs-authorization-policies-1
+frameworks:
+  nist_800_53:
+  - AC-2
+  - AC-3
+  - AC-6
+  iso_27001_2022:
+  - A.5.15
+  - A.5.16
+  - A.5.18
+  soc2:
+  - CC6.1
+  - CC6.2
+  - CC6.3
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides IAM; the customer writes policies and task roles.

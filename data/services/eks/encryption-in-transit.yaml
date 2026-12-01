@@ -1,0 +1,31 @@
+service: eks
+control_domain: encryption-keys-secrets
+control: encryption-in-transit
+overall: shared
+responsibility:
+  aws: Requires TLS 1.2 for API calls to Amazon EKS and recommends TLS 1.3.
+  customer: Configure TLS for workload traffic and the Kubernetes API server.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/eks/latest/userguide/infrastructure-security.html
+  source_type: aws-doc
+  quote: Transport Layer Security (TLS). We require TLS 1.2 and recommend TLS 1.3.
+  retrieved: '2026-12-02'
+  content_hash: sha256:eks-encryption-in-transit-1
+- url: https://docs.aws.amazon.com/eks/latest/userguide/security.html
+  source_type: aws-doc
+  quote: The configuration of the nodes and the containers themselves
+  retrieved: '2026-12-02'
+  content_hash: sha256:eks-encryption-in-transit-2
+frameworks:
+  nist_800_53:
+  - SC-8
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS enforces TLS on the EKS API; the customer secures workload traffic.

@@ -1,0 +1,26 @@
+service: eks
+control_domain: encryption-keys-secrets
+control: key-management
+overall: shared
+responsibility:
+  aws: Provides AWS KMS to encrypt the data encryption keys used for Kubernetes secrets.
+  customer: Create and manage the KMS key, its key policy and rotation.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/eks/latest/best-practices/data-encryption-and-secrets-management.html
+  source_type: aws-doc
+  quote: The DEK is then encrypted using a key encryption key (KEK) from AWS KMS which can be automatically rotated on a recurring schedule.
+  retrieved: '2026-12-02'
+  content_hash: sha256:eks-key-management-1
+frameworks:
+  nist_800_53:
+  - SC-12
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS runs KMS; the customer owns the key policy and rotation.

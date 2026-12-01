@@ -1,0 +1,26 @@
+service: ecr
+control_domain: data-classification-protection
+control: retention-deletion
+overall: customer
+responsibility:
+  aws: null
+  customer: Define lifecycle policies to expire or archive images and verify the preview before applying them.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html
+  source_type: aws-doc
+  quote: Amazon ECR lifecycle policies provide more control over the lifecycle management of images in a private repository.
+  retrieved: '2026-12-02'
+  content_hash: sha256:ecr-retention-deletion-1
+frameworks:
+  nist_800_53:
+  - SI-12
+  iso_27001_2022:
+  - A.8.10
+  soc2:
+  - CC6.5
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS runs the lifecycle evaluator; the customer defines and applies the rules.

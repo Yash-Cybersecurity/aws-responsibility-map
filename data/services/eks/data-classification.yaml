@@ -1,0 +1,26 @@
+service: eks
+control_domain: data-classification-protection
+control: data-classification
+overall: customer
+responsibility:
+  aws: null
+  customer: Classify the data your workloads process and apply handling rules.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/eks/latest/userguide/security.html
+  source_type: aws-doc
+  quote: The sensitivity of your data, your company's requirements, and applicable laws and regulations
+  retrieved: '2026-12-02'
+  content_hash: sha256:eks-data-classification-1
+frameworks:
+  nist_800_53:
+  - RA-2
+  iso_27001_2022:
+  - A.5.12
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: Classification and handling of workload data is the customer's task.

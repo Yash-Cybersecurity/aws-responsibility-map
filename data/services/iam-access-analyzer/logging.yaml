@@ -1,0 +1,32 @@
+service: iam-access-analyzer
+control_domain: logging-monitoring-detection
+control: logging
+overall: shared
+responsibility:
+  aws: Is integrated with AWS CloudTrail, which records actions taken in IAM Access Analyzer.
+  customer: Creates a trail to enable continuous delivery of CloudTrail events to an S3 bucket.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/logging-using-cloudtrail.html
+  source_type: aws-doc
+  quote: IAM Access Analyzer is integrated with AWS CloudTrail, a service that provides a record of actions taken by a user, role, or an AWS service in IAM Access Analyzer.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-access-analyzer-logging-1
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/logging-using-cloudtrail.html
+  source_type: aws-doc
+  quote: If you create a trail, you can enable continuous delivery of CloudTrail events to an Amazon S3 bucket, including events for IAM Access Analyzer.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-access-analyzer-logging-2
+frameworks:
+  nist_800_53:
+  - AU-2
+  - AU-3
+  iso_27001_2022:
+  - A.8.15
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS records API activity in CloudTrail; the customer creates a trail and owns the destination.

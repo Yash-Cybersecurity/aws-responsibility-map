@@ -1,0 +1,32 @@
+service: iam-access-analyzer
+control_domain: configuration-asset-management
+control: configuration-management
+overall: shared
+responsibility:
+  aws: Continuously monitors IAM roles and users and generates findings for unused access.
+  customer: Reviews unused access findings and removes permissions that are no longer needed.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html
+  source_type: aws-doc
+  quote: IAM Access Analyzer continuously monitors all IAM roles and users in your AWS organization and accounts and generates findings for unused access.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-access-analyzer-configuration-management-1
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html
+  source_type: aws-doc
+  quote: The findings highlight unused roles, unused access keys for IAM users, and unused passwords for IAM users.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-access-analyzer-configuration-management-2
+frameworks:
+  nist_800_53:
+  - CM-2
+  - CM-6
+  iso_27001_2022:
+  - A.8.9
+  soc2:
+  - CC8.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS identifies unused access; the customer removes permissions that are no longer needed.

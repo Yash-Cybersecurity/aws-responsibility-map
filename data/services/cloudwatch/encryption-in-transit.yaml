@@ -1,0 +1,26 @@
+service: cloudwatch
+control_domain: encryption-keys-secrets
+control: encryption-in-transit
+overall: aws
+responsibility:
+  aws: Uses end-to-end encryption for CloudWatch data in transit.
+  customer: null
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/data-protection.html
+  source_type: aws-doc
+  quote: CloudWatch uses end-to-end encryption of data in transit.
+  retrieved: '2026-12-02'
+  content_hash: sha256:cloudwatch-encryption-in-transit-1
+frameworks:
+  nist_800_53:
+  - SC-8
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS encrypts CloudWatch data in transit end to end.

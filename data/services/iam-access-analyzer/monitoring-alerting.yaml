@@ -1,0 +1,31 @@
+service: iam-access-analyzer
+control_domain: logging-monitoring-detection
+control: monitoring-alerting
+overall: shared
+responsibility:
+  aws: Sends an EventBridge event for each generated finding and finding status change.
+  customer: Creates EventBridge rules that notify administrators or trigger automated responses.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-eventbridge.html
+  source_type: aws-doc
+  quote: IAM Access Analyzer sends an event to EventBridge for each generated finding, for a change to the status of an existing finding, and when a finding is deleted.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-access-analyzer-monitoring-alerting-1
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-eventbridge.html
+  source_type: aws-doc
+  quote: To receive findings and notifications about findings, you must create an event rule in Amazon EventBridge.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-access-analyzer-monitoring-alerting-2
+frameworks:
+  nist_800_53:
+  - AU-6
+  iso_27001_2022:
+  - A.8.16
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS emits finding events; the customer creates rules and targets.

@@ -1,0 +1,31 @@
+service: cloudwatch
+control_domain: encryption-keys-secrets
+control: key-management
+overall: shared
+responsibility:
+  aws: Encrypts all CloudWatch Logs log groups by default with service-managed keys.
+  customer: Associates a KMS key with a log group and manages the key policy when customer-managed keys are required.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/data-protection.html
+  source_type: aws-doc
+  quote: All log groups are encrypted. By default, the CloudWatch Logs service manages the server-side encryption
+  retrieved: '2026-12-02'
+  content_hash: sha256:cloudwatch-key-management-1
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/encrypt-log-data-kms.html
+  source_type: aws-doc
+  quote: As an alternative, you can use AWS Key Management Service for this encryption.
+  retrieved: '2026-12-02'
+  content_hash: sha256:cloudwatch-key-management-2
+frameworks:
+  nist_800_53:
+  - SC-12
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS manages default encryption; the customer can associate and manage a KMS key.

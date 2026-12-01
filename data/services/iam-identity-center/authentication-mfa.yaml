@@ -1,0 +1,37 @@
+service: iam-identity-center
+control_domain: identity-access
+control: authentication-mfa
+overall: shared
+responsibility:
+  aws: Provides MFA for IAM Identity Center users, including FIDO2 authenticators and virtual authenticator apps.
+  customer: Configures MFA settings and enforcement for users signing in to the AWS access portal.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/mfa-types.html
+  source_type: aws-doc
+  quote: IAM Identity Center MFA supports the following device types.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-identity-center-authentication-mfa-1
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/mfa-types.html
+  source_type: aws-doc
+  quote: You can also configure MFA settings to require MFA whenever they attempt to sign-in from a new device or browser, or when signing in from an unknown IP address.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-identity-center-authentication-mfa-2
+frameworks:
+  nist_800_53:
+  - AC-2
+  - AC-3
+  - AC-6
+  iso_27001_2022:
+  - A.5.15
+  - A.5.16
+  - A.5.18
+  soc2:
+  - CC6.1
+  - CC6.2
+  - CC6.3
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides MFA mechanisms; the customer configures MFA and its enforcement.

@@ -1,0 +1,26 @@
+service: iam-identity-center
+control_domain: identity-access
+control: privileged-root-access
+overall: customer
+responsibility:
+  aws: null
+  customer: Sets up break-glass or emergency access so privileged users can reach the console if IAM Identity Center is disrupted.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/emergency-access.html
+  source_type: aws-doc
+  quote: we recommend that you set up a configuration that you can use to provide temporary access to the AWS Management Console.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-identity-center-privileged-root-access-1
+frameworks:
+  nist_800_53:
+  - AC-6
+  iso_27001_2022:
+  - A.8.2
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: The customer prepares and tests emergency access for privileged users.

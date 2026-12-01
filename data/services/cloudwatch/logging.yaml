@@ -1,0 +1,32 @@
+service: cloudwatch
+control_domain: logging-monitoring-detection
+control: logging
+overall: shared
+responsibility:
+  aws: Provides CloudWatch Logs to centralize logs from AWS services, applications, and systems.
+  customer: Configures which logs are sent to CloudWatch Logs and manages the log groups.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
+  source_type: aws-doc
+  quote: CloudWatch Logs enables you to centralize the logs from all of your systems, applications, and AWS services that you use, in a single, highly scalable service.
+  retrieved: '2026-12-02'
+  content_hash: sha256:cloudwatch-logging-1
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html
+  source_type: aws-doc
+  quote: A log group is a group of log streams that share the same retention, monitoring, and access control settings.
+  retrieved: '2026-12-02'
+  content_hash: sha256:cloudwatch-logging-2
+frameworks:
+  nist_800_53:
+  - AU-2
+  - AU-3
+  iso_27001_2022:
+  - A.8.15
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides the log service; the customer configures sources and log groups.

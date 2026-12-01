@@ -1,0 +1,31 @@
+service: iam-identity-center
+control_domain: backup-recovery-resilience
+control: disaster-recovery-availability
+overall: shared
+responsibility:
+  aws: Operates IAM Identity Center across multiple Availability Zones and can replicate an instance to additional Regions.
+  customer: Replicates the instance to additional Regions when Regional disruption protection is required.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/resiliency-regional-behavior.html
+  source_type: aws-doc
+  quote: To ensure availability in the event of an Availability Zone disruption, IAM Identity Center operates across multiple Availability Zones.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-identity-center-disaster-recovery-availability-1
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/resiliency-regional-behavior.html
+  source_type: aws-doc
+  quote: You can replicate your IAM Identity Center instance to additional Regions to maintain account access with already provisioned permissions in the event of a Regional disruption.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-identity-center-disaster-recovery-availability-2
+frameworks:
+  nist_800_53:
+  - CP-10
+  iso_27001_2022:
+  - A.8.13
+  soc2:
+  - A1.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS operates the multi-AZ service; the customer chooses additional Region replication.

@@ -1,0 +1,32 @@
+service: elastic-beanstalk
+control_domain: configuration-asset-management
+control: configuration-management
+overall: shared
+responsibility:
+  aws: Provides AWS Config visibility into resource configuration and change history.
+  customer: Defines AWS Config rules to evaluate environment configurations for compliance.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/security-best-practices.html
+  source_type: aws-doc
+  quote: AWS Config provides a detailed view of the configuration of AWS resources in your account.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elastic-beanstalk-configuration-management-1
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/security-best-practices.html
+  source_type: aws-doc
+  quote: You can use AWS Config to define rules that evaluate resource configurations for data compliance.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elastic-beanstalk-configuration-management-2
+frameworks:
+  nist_800_53:
+  - CM-2
+  - CM-6
+  iso_27001_2022:
+  - A.8.9
+  soc2:
+  - CC8.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides configuration visibility; the customer defines the compliance rules.

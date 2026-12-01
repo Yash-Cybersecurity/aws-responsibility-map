@@ -1,0 +1,31 @@
+service: ec2-spot
+control_domain: encryption-keys-secrets
+control: encryption-at-rest
+overall: shared
+responsibility:
+  aws: Encrypts data on NVMe instance store volumes by default with per-volume keys in hardware.
+  customer: Enables EBS encryption by default or encrypts EBS volumes and snapshots with KMS keys.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/data-protection.html
+  source_type: aws-doc
+  quote: The data on NVMe instance store volumes is encrypted using an XTS-AES-256 cipher, implemented on a hardware module on the instance.
+  retrieved: '2026-12-02'
+  content_hash: sha256:ec2-spot-encryption-at-rest-1
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html
+  source_type: aws-doc
+  quote: You can configure your AWS account to enforce the encryption of the new EBS volumes and snapshot copies that you create.
+  retrieved: '2026-12-02'
+  content_hash: sha256:ec2-spot-encryption-at-rest-2
+frameworks:
+  nist_800_53:
+  - SC-28
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS encrypts instance store; the customer enables and configures EBS encryption.

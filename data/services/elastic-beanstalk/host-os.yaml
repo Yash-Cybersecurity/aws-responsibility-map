@@ -1,0 +1,31 @@
+service: elastic-beanstalk
+control_domain: compute-workload
+control: host-os
+overall: shared
+responsibility:
+  aws: Releases OS, runtime, application server and web server updates for supported platforms.
+  customer: Patches and maintains custom AMIs and any components it controls.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-shared-responsibility.html
+  source_type: aws-doc
+  quote: Releases patch, minor, and major updates of operating system (OS), runtime, application server, and web server components typically within 30 days of their availability.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elastic-beanstalk-host-os-1
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-shared-responsibility.html
+  source_type: aws-doc
+  quote: If you're using a custom Amazon machine image (AMI) for your Elastic Beanstalk environment, patch, maintain, and test your custom AMI
+  retrieved: '2026-12-02'
+  content_hash: sha256:elastic-beanstalk-host-os-2
+frameworks:
+  nist_800_53:
+  - SI-2
+  iso_27001_2022:
+  - A.8.8
+  soc2:
+  - CC7.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS maintains supported platform components; the customer owns custom AMIs and its components.

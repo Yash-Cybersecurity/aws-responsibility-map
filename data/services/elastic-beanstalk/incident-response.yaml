@@ -1,0 +1,34 @@
+service: elastic-beanstalk
+control_domain: incident-response
+control: incident-response
+overall: shared
+responsibility:
+  aws: Provides monitoring tools and enhanced health reporting for responding to potential incidents.
+  customer: Collects monitoring data and uses the tools to debug and respond to failures.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/incident-response.html
+  source_type: aws-doc
+  quote: AWS provides several tools for monitoring your Elastic Beanstalk resources and responding to potential incidents.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elastic-beanstalk-incident-response-1
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/incident-response.html
+  source_type: aws-doc
+  quote: You should collect monitoring data from all of the parts of your AWS solution so that you can more easily debug a multipoint failure if one occurs.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elastic-beanstalk-incident-response-2
+frameworks:
+  nist_800_53:
+  - IR-4
+  - IR-6
+  iso_27001_2022:
+  - A.5.24
+  - A.5.26
+  soc2:
+  - CC7.4
+  - CC7.5
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS supplies the monitoring tooling; the customer collects data and responds.

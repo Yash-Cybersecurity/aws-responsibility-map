@@ -1,0 +1,27 @@
+service: ec2-auto-scaling
+control_domain: network-security
+control: traffic-filtering
+overall: customer
+responsibility:
+  aws: null
+  customer: Configures interface VPC endpoints and endpoint policies to control access to the Auto Scaling API.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-vpc-endpoints.html
+  source_type: aws-doc
+  quote: You can attach a policy to your VPC endpoint to control access to the Amazon EC2 Auto Scaling API.
+  retrieved: '2026-12-02'
+  content_hash: sha256:ec2-auto-scaling-traffic-filtering-1
+frameworks:
+  nist_800_53:
+  - SC-7
+  iso_27001_2022:
+  - A.8.20
+  - A.8.22
+  soc2:
+  - CC6.6
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: The customer configures private endpoint access and endpoint policies.

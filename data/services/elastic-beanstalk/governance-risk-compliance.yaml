@@ -1,0 +1,31 @@
+service: elastic-beanstalk
+control_domain: governance-risk-compliance
+control: governance-risk-compliance
+overall: shared
+responsibility:
+  aws: Has Elastic Beanstalk assessed by third-party auditors and provides reports through AWS Artifact.
+  customer: Determines its compliance responsibility from data sensitivity, objectives and applicable laws.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/compliance-validation.html
+  source_type: aws-doc
+  quote: The security and compliance of AWS Elastic Beanstalk is assessed by third-party auditors as part of multiple AWS compliance programs.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elastic-beanstalk-governance-risk-compliance-1
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/compliance-validation.html
+  source_type: aws-doc
+  quote: Your compliance responsibility when using Elastic Beanstalk is determined by the sensitivity of your data, your organization's compliance objectives, and applicable laws and regulations.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elastic-beanstalk-governance-risk-compliance-2
+frameworks:
+  nist_800_53:
+  - CA-2
+  iso_27001_2022:
+  - A.5.35
+  soc2:
+  - CC2.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS supplies audit evidence; the customer owns its compliance determination.

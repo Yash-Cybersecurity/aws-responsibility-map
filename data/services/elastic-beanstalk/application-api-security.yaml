@@ -1,0 +1,26 @@
+service: elastic-beanstalk
+control_domain: application-api-security
+control: application-api-security
+overall: customer
+responsibility:
+  aws: null
+  customer: Secures the application, its data and any components it downloads.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-shared-responsibility.html
+  source_type: aws-doc
+  quote: This includes ensuring the security of your application, your data, and any components that your application requires and that you downloaded.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elastic-beanstalk-application-api-security-1
+frameworks:
+  nist_800_53:
+  - SI-7
+  iso_27001_2022:
+  - A.8.26
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: The platform shared responsibility page assigns application security to the customer.

@@ -1,0 +1,32 @@
+service: ec2-auto-scaling
+control_domain: configuration-asset-management
+control: configuration-management
+overall: shared
+responsibility:
+  aws: Enforces the minimum and maximum group size and maintains desired capacity.
+  customer: Defines the Auto Scaling group size, launch template and scaling policies.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+  source_type: aws-doc
+  quote: Amazon EC2 Auto Scaling ensures that your group never goes below this size.
+  retrieved: '2026-12-02'
+  content_hash: sha256:ec2-auto-scaling-configuration-management-1
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+  source_type: aws-doc
+  quote: You can specify the minimum number of instances in each Auto Scaling group
+  retrieved: '2026-12-02'
+  content_hash: sha256:ec2-auto-scaling-configuration-management-2
+frameworks:
+  nist_800_53:
+  - CM-2
+  - CM-6
+  iso_27001_2022:
+  - A.8.9
+  soc2:
+  - CC8.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS enforces group bounds; the customer defines the configuration.

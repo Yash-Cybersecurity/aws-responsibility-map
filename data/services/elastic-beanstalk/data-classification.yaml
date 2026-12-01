@@ -1,0 +1,26 @@
+service: elastic-beanstalk
+control_domain: data-classification-protection
+control: data-classification
+overall: customer
+responsibility:
+  aws: null
+  customer: Classifies and handles application data and content hosted in the environment.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/security-data-protection.html
+  source_type: aws-doc
+  quote: You are responsible for maintaining control over your content that is hosted on this infrastructure.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elastic-beanstalk-data-classification-1
+frameworks:
+  nist_800_53:
+  - RA-2
+  iso_27001_2022:
+  - A.5.12
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: The customer controls and classifies its own application data.

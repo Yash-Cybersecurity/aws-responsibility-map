@@ -1,0 +1,31 @@
+service: iam-identity-center
+control_domain: data-classification-protection
+control: data-classification
+overall: customer
+responsibility:
+  aws: null
+  customer: Retains control of the organization's data and decides which services receive user and group identities.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/data-protection.html
+  source_type: aws-doc
+  quote: With IAM Identity Center, you retain control of your organization's data.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-identity-center-data-classification-1
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/data-protection.html
+  source_type: aws-doc
+  quote: Your user and group identities stored in IAM Identity Center are shared with other AWS services such as AWS managed applications only if you enable them
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-identity-center-data-classification-2
+frameworks:
+  nist_800_53:
+  - RA-2
+  iso_27001_2022:
+  - A.5.12
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: The customer controls the organization's identity data and its sharing.

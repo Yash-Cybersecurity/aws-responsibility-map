@@ -1,0 +1,31 @@
+service: cloudwatch
+control_domain: logging-monitoring-detection
+control: monitoring-alerting
+overall: shared
+responsibility:
+  aws: Provides CloudWatch alarms that watch metrics and notify or act when a threshold is breached.
+  customer: Creates alarms, sets thresholds, and configures the notification or action targets.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html
+  source_type: aws-doc
+  quote: You can create alarms that watch metrics and send notifications or automatically make changes to the resources you are monitoring when a threshold is breached.
+  retrieved: '2026-12-02'
+  content_hash: sha256:cloudwatch-monitoring-alerting-1
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html
+  source_type: aws-doc
+  quote: A metric alarm watches a single CloudWatch metric or the result of a math expression based on CloudWatch metrics.
+  retrieved: '2026-12-02'
+  content_hash: sha256:cloudwatch-monitoring-alerting-2
+frameworks:
+  nist_800_53:
+  - AU-6
+  iso_27001_2022:
+  - A.8.16
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides the alarm engine; the customer defines thresholds and actions.

@@ -1,0 +1,26 @@
+service: cloudtrail
+control_domain: data-classification-protection
+control: retention-deletion
+overall: customer
+responsibility:
+  aws: null
+  customer: Chooses the retention period for CloudTrail Lake event data stores, up to about 10 years.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake.html
+  source_type: aws-doc
+  quote: You can keep the event data in an event data store for up to 3,653 days (about 10 years) if you choose the One-year extendable retention pricing option
+  retrieved: '2026-12-02'
+  content_hash: sha256:cloudtrail-retention-deletion-1
+frameworks:
+  nist_800_53:
+  - AU-11
+  iso_27001_2022:
+  - A.8.10
+  soc2:
+  - C1.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: The customer chooses the event data store retention period.

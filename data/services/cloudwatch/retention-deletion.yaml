@@ -1,0 +1,26 @@
+service: cloudwatch
+control_domain: data-classification-protection
+control: retention-deletion
+overall: customer
+responsibility:
+  aws: null
+  customer: Configures how long CloudWatch Logs retains data in each log group; older data is deleted.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html
+  source_type: aws-doc
+  quote: By default, log data is stored in CloudWatch Logs indefinitely. However, you can configure how long to store log data in a log group. Any data older than the current retention setting is deleted.
+  retrieved: '2026-12-02'
+  content_hash: sha256:cloudwatch-retention-deletion-1
+frameworks:
+  nist_800_53:
+  - AU-11
+  iso_27001_2022:
+  - A.8.10
+  soc2:
+  - C1.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: The customer chooses the retention period for each log group.

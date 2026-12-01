@@ -1,0 +1,26 @@
+service: cloudtrail
+control_domain: governance-risk-compliance
+control: governance-risk-compliance
+overall: shared
+responsibility:
+  aws: Provides organization trails that log events for all accounts in an AWS Organizations organization.
+  customer: Creates the organization trail from the management or delegated administrator account and governs access to the logs.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html
+  source_type: aws-doc
+  quote: If you have created an organization in AWS Organizations, you can create a trail that logs all events for all AWS accounts in that organization.
+  retrieved: '2026-12-02'
+  content_hash: sha256:cloudtrail-governance-risk-compliance-1
+frameworks:
+  nist_800_53:
+  - CA-2
+  iso_27001_2022:
+  - A.5.35
+  soc2:
+  - CC2.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides organization trails; the customer creates the trail and governs the log data.

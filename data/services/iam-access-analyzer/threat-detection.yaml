@@ -1,0 +1,31 @@
+service: iam-access-analyzer
+control_domain: logging-monitoring-detection
+control: threat-detection
+overall: shared
+responsibility:
+  aws: Identifies resources shared with an external entity and generates findings for unintended access.
+  customer: Reviews findings to determine whether access is intended or a risk, and remediates unintended access.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html
+  source_type: aws-doc
+  quote: IAM Access Analyzer helps you identify the resources in your organization and accounts, such as Amazon S3 buckets or IAM roles, shared with an external entity.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-access-analyzer-threat-detection-1
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html
+  source_type: aws-doc
+  quote: You can review findings to determine if the access is intended and safe or if the access is unintended and a security risk.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-access-analyzer-threat-detection-2
+frameworks:
+  nist_800_53:
+  - SI-4
+  iso_27001_2022:
+  - A.8.16
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS analyzes policies and generates findings; the customer reviews and remediates.

@@ -1,0 +1,31 @@
+service: iam-identity-center
+control_domain: encryption-keys-secrets
+control: encryption-in-transit
+overall: aws
+responsibility:
+  aws: Protects data in transit by automatically encrypting all inter-network data with TLS 1.2 or TLS 1.3.
+  customer: null
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/data-protection.html
+  source_type: aws-doc
+  quote: IAM Identity Center protects data in transit, as it travels to and from the service
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-identity-center-encryption-in-transit-1
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/data-protection.html
+  source_type: aws-doc
+  quote: by automatically encrypting all inter-network data using the Transport Layer Security (TLS) 1.2 or TLS 1.3 encryption protocol.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-identity-center-encryption-in-transit-2
+frameworks:
+  nist_800_53:
+  - SC-8
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS automatically encrypts IAM Identity Center network traffic.

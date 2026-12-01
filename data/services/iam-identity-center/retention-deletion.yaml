@@ -1,0 +1,31 @@
+service: iam-identity-center
+control_domain: data-classification-protection
+control: retention-deletion
+overall: shared
+responsibility:
+  aws: Stores user and group identities and metadata until they are deleted, and deletes the data when the instance is deleted.
+  customer: Deletes identities and metadata, or the whole IAM Identity Center instance, when they are no longer needed.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/data-protection.html
+  source_type: aws-doc
+  quote: IAM Identity Center stores your data such as user and group identities, and metadata, until you delete them from the service.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-identity-center-retention-deletion-1
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/data-protection.html
+  source_type: aws-doc
+  quote: When you delete an IAM Identity Center instance, the data it contains is also deleted.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-identity-center-retention-deletion-2
+frameworks:
+  nist_800_53:
+  - AU-11
+  iso_27001_2022:
+  - A.8.10
+  soc2:
+  - C1.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS stores the data; the customer decides when to delete it.

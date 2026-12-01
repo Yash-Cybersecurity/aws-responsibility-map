@@ -1,0 +1,31 @@
+service: iam-identity-center
+control_domain: encryption-keys-secrets
+control: encryption-at-rest
+overall: shared
+responsibility:
+  aws: Encrypts IAM Identity Center customer data at rest with AWS owned keys by default.
+  customer: Can choose a customer managed KMS key for workforce identity data in an organization instance.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/encryption-at-rest.html
+  source_type: aws-doc
+  quote: IAM Identity Center uses these keys by default to automatically encrypt your data.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-identity-center-encryption-at-rest-1
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/encryption-at-rest.html
+  source_type: aws-doc
+  quote: In organization instances of IAM Identity Center, you can choose a symmetric customer managed key for encryption at rest of your workforce identity data such as user and group attributes.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-identity-center-encryption-at-rest-2
+frameworks:
+  nist_800_53:
+  - SC-28
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS encrypts by default; the customer can choose a customer managed key.

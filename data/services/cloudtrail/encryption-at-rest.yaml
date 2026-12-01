@@ -1,0 +1,31 @@
+service: cloudtrail
+control_domain: encryption-keys-secrets
+control: encryption-at-rest
+overall: shared
+responsibility:
+  aws: Encrypts delivered log files and digest files by default, using SSE-KMS or SSE-S3.
+  customer: Chooses SSE-KMS and the KMS key when control over log file encryption is required.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/encrypting-cloudtrail-log-files-with-aws-kms.html
+  source_type: aws-doc
+  quote: By default, the log files and digest files delivered by CloudTrail to your bucket are encrypted by using server-side encryption with a KMS key (SSE-KMS).
+  retrieved: '2026-12-02'
+  content_hash: sha256:cloudtrail-encryption-at-rest-1
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/encrypting-cloudtrail-log-files-with-aws-kms.html
+  source_type: aws-doc
+  quote: If you don't enable SSE-KMS encryption, your log files and digest files are encrypted using SSE-S3 encryption.
+  retrieved: '2026-12-02'
+  content_hash: sha256:cloudtrail-encryption-at-rest-2
+frameworks:
+  nist_800_53:
+  - SC-28
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS encrypts log and digest files by default; the customer chooses SSE-KMS and the key.

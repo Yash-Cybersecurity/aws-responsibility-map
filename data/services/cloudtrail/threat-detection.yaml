@@ -1,0 +1,31 @@
+service: cloudtrail
+control_domain: logging-monitoring-detection
+control: threat-detection
+overall: shared
+responsibility:
+  aws: Analyzes management and data events to establish a baseline and generates Insights events when activity deviates.
+  customer: Enables Insights on trails or event data stores and investigates the generated Insights events.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-insights-events-with-cloudtrail.html
+  source_type: aws-doc
+  quote: CloudTrail Insights help AWS users identify and respond to unusual activity associated with API call rates and API error rates by continuously analyzing CloudTrail management and data events.
+  retrieved: '2026-12-02'
+  content_hash: sha256:cloudtrail-threat-detection-1
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-insights-events-with-cloudtrail.html
+  source_type: aws-doc
+  quote: CloudTrail then generates Insights events when the current API call rates or error rates deviate from the baseline.
+  retrieved: '2026-12-02'
+  content_hash: sha256:cloudtrail-threat-detection-2
+frameworks:
+  nist_800_53:
+  - SI-4
+  iso_27001_2022:
+  - A.8.16
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS analyzes activity and generates Insights; the customer enables Insights and investigates.

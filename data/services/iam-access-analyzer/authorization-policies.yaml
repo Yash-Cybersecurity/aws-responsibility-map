@@ -1,0 +1,37 @@
+service: iam-access-analyzer
+control_domain: identity-access
+control: authorization-policies
+overall: shared
+responsibility:
+  aws: Validates IAM policies against policy grammar and AWS best practices, and generates policies from access activity.
+  customer: Authors and updates the policies, reviews the findings, and applies the recommended changes.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html
+  source_type: aws-doc
+  quote: IAM Access Analyzer validates IAM policies against policy grammar and AWS best practices.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-access-analyzer-authorization-policies-1
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html
+  source_type: aws-doc
+  quote: You can use the generated policy to refine an entity's permissions by attaching it to an IAM user or role.
+  retrieved: '2026-12-02'
+  content_hash: sha256:iam-access-analyzer-authorization-policies-2
+frameworks:
+  nist_800_53:
+  - AC-2
+  - AC-3
+  - AC-6
+  iso_27001_2022:
+  - A.5.15
+  - A.5.16
+  - A.5.18
+  soc2:
+  - CC6.1
+  - CC6.2
+  - CC6.3
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides policy analysis; the customer authors and remediates the policies.

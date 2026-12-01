@@ -1,0 +1,26 @@
+service: elb
+control_domain: infrastructure-physical-security
+control: physical-security
+overall: aws
+responsibility:
+  aws: Protects the infrastructure that runs AWS services in the AWS Cloud.
+  customer: null
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/security.html
+  source_type: aws-doc
+  quote: AWS is responsible for protecting the infrastructure that runs AWS services in the AWS Cloud.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elb-physical-security-1
+frameworks:
+  nist_800_53:
+  - PE-3
+  iso_27001_2022:
+  - A.7.1
+  soc2:
+  - CC6.4
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: Physical security of AWS data centers is always an AWS responsibility.

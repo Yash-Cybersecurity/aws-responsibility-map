@@ -1,0 +1,31 @@
+service: shield
+control_domain: logging-monitoring-detection
+control: monitoring-alerting
+overall: shared
+responsibility:
+  aws: Provides real-time metrics and reports for events and attacks on protected resources.
+  customer: Associate Route 53 health checks and review the metrics to inform detection and response.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary-capabilities.html
+  source_type: aws-doc
+  quote: Shield Advanced gives you access to advanced, real-time metrics and reports for extensive visibility into events and attacks on your protected AWS resources.
+  retrieved: '2026-12-02'
+  content_hash: sha256:shield-monitoring-alerting-1
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary-capabilities.html
+  source_type: aws-doc
+  quote: You can use Amazon Route 53 health checks with Shield Advanced to inform event detection and mitigation.
+  retrieved: '2026-12-02'
+  content_hash: sha256:shield-monitoring-alerting-2
+frameworks:
+  nist_800_53:
+  - AU-6
+  iso_27001_2022:
+  - A.8.16
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides metrics; the customer configures health checks and reviews alerts.

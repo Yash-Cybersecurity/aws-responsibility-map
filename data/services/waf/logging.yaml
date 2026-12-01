@@ -1,0 +1,32 @@
+service: waf
+control_domain: logging-monitoring-detection
+control: logging
+overall: shared
+responsibility:
+  aws: Provides optional logging for the traffic that web ACLs analyze.
+  customer: Enable logging and choose the CloudWatch Logs, S3, or Firehose destination.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/logging.html
+  source_type: aws-doc
+  quote: You can enable logging to get detailed information about traffic that is analyzed by your web ACL.
+  retrieved: '2026-12-02'
+  content_hash: sha256:waf-logging-1
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/logging.html
+  source_type: aws-doc
+  quote: You can send protection pack (web ACL) logs to an Amazon CloudWatch Logs log group, an Amazon Simple Storage Service (Amazon S3) bucket, or an Amazon Data Firehose delivery stream.
+  retrieved: '2026-12-02'
+  content_hash: sha256:waf-logging-2
+frameworks:
+  nist_800_53:
+  - AU-2
+  - AU-3
+  iso_27001_2022:
+  - A.8.15
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides traffic logging; the customer enables it and owns the destination.

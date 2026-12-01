@@ -1,0 +1,31 @@
+service: shield
+control_domain: logging-monitoring-detection
+control: threat-detection
+overall: shared
+responsibility:
+  aws: Provides automatic Shield Standard protection against common network and transport layer DDoS attacks.
+  customer: Subscribe to Shield Advanced for expanded protection and configure the protections you need.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/ddos-standard-summary.html
+  source_type: aws-doc
+  quote: All AWS customers benefit from the automatic protection of Shield Standard, at no additional charge.
+  retrieved: '2026-12-02'
+  content_hash: sha256:shield-threat-detection-1
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html
+  source_type: aws-doc
+  quote: For higher levels of protection against attacks, you can subscribe to AWS Shield Advanced.
+  retrieved: '2026-12-02'
+  content_hash: sha256:shield-threat-detection-2
+frameworks:
+  nist_800_53:
+  - SI-4
+  iso_27001_2022:
+  - A.8.16
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides automatic Standard protection; the customer opts in to Advanced.

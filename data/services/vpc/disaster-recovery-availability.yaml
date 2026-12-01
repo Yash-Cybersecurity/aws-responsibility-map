@@ -1,0 +1,31 @@
+service: vpc
+control_domain: backup-recovery-resilience
+control: disaster-recovery-availability
+overall: shared
+responsibility:
+  aws: Builds the global infrastructure on Regions and Availability Zones with redundant networking.
+  customer: Configure VPC topology and subnets to meet the resilience requirements of each workload.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/disaster-recovery-resiliency.html
+  source_type: aws-doc
+  quote: The AWS global infrastructure is built around AWS Regions and Availability Zones.
+  retrieved: '2026-12-02'
+  content_hash: sha256:vpc-disaster-recovery-availability-1
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/disaster-recovery-resiliency.html
+  source_type: aws-doc
+  quote: You can configure your VPCs to meet the resilience requirements for your workloads.
+  retrieved: '2026-12-02'
+  content_hash: sha256:vpc-disaster-recovery-availability-2
+frameworks:
+  nist_800_53:
+  - CP-10
+  iso_27001_2022:
+  - A.8.13
+  soc2:
+  - A1.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides the Regions and network; the customer designs the VPC topology.

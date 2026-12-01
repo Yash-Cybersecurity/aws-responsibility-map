@@ -1,0 +1,31 @@
+service: route53
+control_domain: backup-recovery-resilience
+control: disaster-recovery-availability
+overall: shared
+responsibility:
+  aws: Operates Route 53 as a global service with separate control and data planes.
+  customer: Configure health checks and routing policies to fail over between resources and Regions.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/disaster-recovery-resiliency.html
+  source_type: aws-doc
+  quote: Route 53 divides its functionality into a control and a data plane.
+  retrieved: '2026-12-02'
+  content_hash: sha256:route53-disaster-recovery-availability-1
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/disaster-recovery-resiliency.html
+  source_type: aws-doc
+  quote: You can configure Route 53 health checks to check the health of resources that you create in specific Regions, such as Amazon EC2 instances and Elastic Load Balancing load balancers.
+  retrieved: '2026-12-02'
+  content_hash: sha256:route53-disaster-recovery-availability-2
+frameworks:
+  nist_800_53:
+  - CP-10
+  iso_27001_2022:
+  - A.8.13
+  soc2:
+  - A1.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS operates the global service; the customer configures failover routing.

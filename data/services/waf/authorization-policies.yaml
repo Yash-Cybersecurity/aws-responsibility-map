@@ -1,0 +1,32 @@
+service: waf
+control_domain: identity-access
+control: authorization-policies
+overall: shared
+responsibility:
+  aws: Provides AWS Identity and Access Management for AWS WAF resources.
+  customer: Write IAM policies that grant least-privilege access to web ACLs and rule groups.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/security-iam.html
+  source_type: aws-doc
+  quote: IAM administrators control who can be authenticated (signed in) and authorized (have permissions) to use AWS WAF resources.
+  retrieved: '2026-12-02'
+  content_hash: sha256:waf-authorization-policies-1
+frameworks:
+  nist_800_53:
+  - AC-2
+  - AC-3
+  - AC-6
+  iso_27001_2022:
+  - A.5.15
+  - A.5.16
+  - A.5.18
+  soc2:
+  - CC6.1
+  - CC6.2
+  - CC6.3
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides IAM; the customer writes the policies.

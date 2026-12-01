@@ -1,0 +1,26 @@
+service: waf
+control_domain: logging-monitoring-detection
+control: monitoring-alerting
+overall: shared
+responsibility:
+  aws: Provides CloudWatch alarms, CloudTrail logs, and web ACL traffic logging for monitoring.
+  customer: Configure CloudWatch alarms and review the logs for events that need a response.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-incident-response.html
+  source_type: aws-doc
+  quote: Using CloudWatch alarms, you watch a single metric over a time period that you specify.
+  retrieved: '2026-12-02'
+  content_hash: sha256:waf-monitoring-alerting-1
+frameworks:
+  nist_800_53:
+  - AU-6
+  iso_27001_2022:
+  - A.8.16
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides the monitoring tools; the customer sets thresholds and responds.

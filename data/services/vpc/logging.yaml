@@ -1,0 +1,32 @@
+service: vpc
+control_domain: logging-monitoring-detection
+control: logging
+overall: shared
+responsibility:
+  aws: Provides VPC Flow Logs to capture IP traffic to and from network interfaces.
+  customer: Create flow logs and choose the CloudWatch Logs, S3, or Firehose destination.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html
+  source_type: aws-doc
+  quote: VPC Flow Logs is a feature that enables you to capture information about the IP traffic going to and from network interfaces in your VPC.
+  retrieved: '2026-12-02'
+  content_hash: sha256:vpc-logging-1
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html
+  source_type: aws-doc
+  quote: After you create a flow log, you can retrieve and view the flow log records in the log group, bucket, or delivery stream that you configured.
+  retrieved: '2026-12-02'
+  content_hash: sha256:vpc-logging-2
+frameworks:
+  nist_800_53:
+  - AU-2
+  - AU-3
+  iso_27001_2022:
+  - A.8.15
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides the flow log capability; the customer creates and stores the logs.

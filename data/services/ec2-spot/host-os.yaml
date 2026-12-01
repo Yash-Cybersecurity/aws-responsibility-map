@@ -1,0 +1,26 @@
+service: ec2-spot
+control_domain: compute-workload
+control: host-os
+overall: customer
+responsibility:
+  aws: null
+  customer: Owns the guest operating system and software on Spot Instances, including its updates.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html
+  source_type: aws-doc
+  quote: Managing the guest operating system and software deployed to the guest operating system
+  retrieved: '2026-12-02'
+  content_hash: sha256:ec2-spot-host-os-1
+frameworks:
+  nist_800_53:
+  - SI-2
+  iso_27001_2022:
+  - A.8.8
+  soc2:
+  - CC7.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: The EC2 shared responsibility page assigns the guest operating system to the customer.

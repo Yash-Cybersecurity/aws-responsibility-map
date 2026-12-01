@@ -1,0 +1,26 @@
+service: elastic-beanstalk
+control_domain: backup-recovery-resilience
+control: disaster-recovery-availability
+overall: aws
+responsibility:
+  aws: Manages and automates the use of AWS global infrastructure, including Regions and Availability Zones, on the customer's behalf.
+  customer: null
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/disaster-recovery-resiliency.html
+  source_type: aws-doc
+  quote: AWS Elastic Beanstalk manages and automates the use of the AWS global infrastructure on your behalf.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elastic-beanstalk-disaster-recovery-availability-1
+frameworks:
+  nist_800_53:
+  - CP-10
+  iso_27001_2022:
+  - A.8.13
+  soc2:
+  - A1.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: Beanstalk manages the underlying global infrastructure; the page does not assign a customer failover task.

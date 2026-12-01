@@ -1,0 +1,31 @@
+service: elastic-beanstalk
+control_domain: logging-monitoring-detection
+control: monitoring-alerting
+overall: shared
+responsibility:
+  aws: Analyzes environment data to report overall health and identify issues.
+  customer: Enables enhanced health reporting and configures SNS notifications and CloudWatch alarms.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/incident-response.html
+  source_type: aws-doc
+  quote: Elastic Beanstalk analyzes the information to provide a better picture of overall environment health and help identify issues that can cause your application to become unavailable.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elastic-beanstalk-monitoring-alerting-1
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/incident-response.html
+  source_type: aws-doc
+  quote: You can configure your Elastic Beanstalk environment to use Amazon Simple Notification Service (Amazon SNS) to notify you of important events that affect your application.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elastic-beanstalk-monitoring-alerting-2
+frameworks:
+  nist_800_53:
+  - AU-6
+  iso_27001_2022:
+  - A.8.16
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS analyzes health data; the customer enables reporting and configures notifications.

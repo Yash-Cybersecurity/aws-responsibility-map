@@ -1,0 +1,31 @@
+service: elastic-beanstalk
+control_domain: vulnerability-patch
+control: patching
+overall: shared
+responsibility:
+  aws: Applies patch and minor updates automatically through managed platform updates.
+  customer: Keeps environments on supported platform versions and patches components if managed updates are disabled.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/vulnerability-analysis-and-management.html
+  source_type: aws-doc
+  quote: This feature automatically applies patch and minor updates for an Elastic Beanstalk supported platform version.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elastic-beanstalk-patching-1
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-shared-responsibility.html
+  source_type: aws-doc
+  quote: Patch the OS, runtime, application server, and web server yourself if you opted out of Elastic Beanstalk managed updates.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elastic-beanstalk-patching-2
+frameworks:
+  nist_800_53:
+  - SI-2
+  iso_27001_2022:
+  - A.8.8
+  soc2:
+  - CC7.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS offers managed patching; the customer must keep platforms supported and patch if it opts out.

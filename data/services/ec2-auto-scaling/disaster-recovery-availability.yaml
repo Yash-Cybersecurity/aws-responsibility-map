@@ -1,0 +1,31 @@
+service: ec2-auto-scaling
+control_domain: backup-recovery-resilience
+control: disaster-recovery-availability
+overall: shared
+responsibility:
+  aws: Replaces unhealthy instances and launches capacity in other Availability Zones.
+  customer: Spans the Auto Scaling group across multiple Availability Zones and enables health checks.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/disaster-recovery-resiliency.html
+  source_type: aws-doc
+  quote: Checks instances for health and reachability issues. When an instance becomes unhealthy, it automatically terminates the instance and launches a new one.
+  retrieved: '2026-12-02'
+  content_hash: sha256:ec2-auto-scaling-disaster-recovery-availability-1
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/disaster-recovery-resiliency.html
+  source_type: aws-doc
+  quote: Span your Auto Scaling group across multiple Availability Zones.
+  retrieved: '2026-12-02'
+  content_hash: sha256:ec2-auto-scaling-disaster-recovery-availability-2
+frameworks:
+  nist_800_53:
+  - CP-10
+  iso_27001_2022:
+  - A.8.13
+  soc2:
+  - A1.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS performs health-based replacement; the customer designs the multi-AZ group.

@@ -1,0 +1,31 @@
+service: ec2-spot
+control_domain: encryption-keys-secrets
+control: key-management
+overall: shared
+responsibility:
+  aws: Creates and manages the default AWS managed KMS key used for EBS encryption.
+  customer: Can choose a customer managed KMS key and manages its key policy.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html
+  source_type: aws-doc
+  quote: Amazon EBS automatically creates a unique AWS managed key in each Region where you create Amazon EBS resources.
+  retrieved: '2026-12-02'
+  content_hash: sha256:ec2-spot-key-management-1
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html
+  source_type: aws-doc
+  quote: You can change the default encryption key to a customer managed key.
+  retrieved: '2026-12-02'
+  content_hash: sha256:ec2-spot-key-management-2
+frameworks:
+  nist_800_53:
+  - SC-12
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS creates the default key; the customer can select and manage a customer managed key.

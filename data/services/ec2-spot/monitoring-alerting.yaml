@@ -1,0 +1,31 @@
+service: ec2-spot
+control_domain: logging-monitoring-detection
+control: monitoring-alerting
+overall: shared
+responsibility:
+  aws: Emits rebalance recommendations and two-minute interruption notices for Spot Instances.
+  customer: Creates EventBridge rules to capture the signals and gracefully handle or checkpoint work.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html
+  source_type: aws-doc
+  quote: An EC2 Instance rebalance recommendation is a signal that notifies you when a Spot Instance is at an elevated risk of interruption.
+  retrieved: '2026-12-02'
+  content_hash: sha256:ec2-spot-monitoring-alerting-1
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html
+  source_type: aws-doc
+  quote: We recommend that you create a rule in Amazon EventBridge that captures the rebalance recommendations and interruption notifications
+  retrieved: '2026-12-02'
+  content_hash: sha256:ec2-spot-monitoring-alerting-2
+frameworks:
+  nist_800_53:
+  - AU-6
+  iso_27001_2022:
+  - A.8.16
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS emits the interruption signals; the customer configures the response.

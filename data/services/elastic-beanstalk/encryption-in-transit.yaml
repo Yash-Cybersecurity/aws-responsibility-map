@@ -1,0 +1,31 @@
+service: elastic-beanstalk
+control_domain: encryption-keys-secrets
+control: encryption-in-transit
+overall: shared
+responsibility:
+  aws: Requires TLS 1.2 or later for API calls to Elastic Beanstalk.
+  customer: Encrypts application connections with SSL and configures HTTPS for the environment.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/infrastructure-security.html
+  source_type: aws-doc
+  quote: Clients must support Transport Layer Security (TLS) 1.2 or later.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elastic-beanstalk-encryption-in-transit-1
+- url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/security-data-protection-encryption.html
+  source_type: aws-doc
+  quote: To secure the connection, encrypt it using SSL whenever your application, its developers and administrators, and its end users send or receive any objects.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elastic-beanstalk-encryption-in-transit-2
+frameworks:
+  nist_800_53:
+  - SC-8
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS enforces TLS on its API; the customer encrypts application traffic.

@@ -1,0 +1,37 @@
+service: elasticache
+control_domain: identity-access
+control: authorization-policies
+overall: shared
+responsibility:
+  aws: Provides IAM and RBAC for authenticating and authorizing cache users.
+  customer: Creates IAM policies, users and user groups, and assigns access strings.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/IAM.html
+  source_type: aws-doc
+  quote: IAM administrators control who can be authenticated (signed in) and authorized (have permissions) to use ElastiCache resources.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elasticache-authorization-policies-1
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Clusters.RBAC.html
+  source_type: aws-doc
+  quote: With RBAC, you create users and assign them specific permissions by using an access string
+  retrieved: '2026-12-02'
+  content_hash: sha256:elasticache-authorization-policies-2
+frameworks:
+  nist_800_53:
+  - AC-2
+  - AC-3
+  - AC-6
+  iso_27001_2022:
+  - A.5.15
+  - A.5.16
+  - A.5.18
+  soc2:
+  - CC6.1
+  - CC6.2
+  - CC6.3
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS supplies IAM and RBAC; the customer defines users, groups and permissions.

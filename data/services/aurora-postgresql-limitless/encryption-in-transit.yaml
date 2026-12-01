@@ -1,0 +1,31 @@
+service: aurora-postgresql-limitless
+control_domain: encryption-keys-secrets
+control: encryption-in-transit
+overall: shared
+responsibility:
+  aws: Encrypts traffic between Availability Zones at the physical layer.
+  customer: Uses SSL/TLS to encrypt application connections to the DB cluster.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Overview.Encryption.html
+  source_type: aws-doc
+  quote: All traffic between AZs is encrypted.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-postgresql-limitless-encryption-in-transit-1
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL.html
+  source_type: aws-doc
+  quote: You can use Secure Socket Layer (SSL) or Transport Layer Security (TLS) from your application to encrypt a connection to a DB cluster running Aurora MySQL or Aurora PostgreSQL.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-postgresql-limitless-encryption-in-transit-2
+frameworks:
+  nist_800_53:
+  - SC-8
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS encrypts its network path; the customer encrypts client connections.

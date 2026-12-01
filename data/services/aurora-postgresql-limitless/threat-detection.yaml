@@ -1,0 +1,31 @@
+service: aurora-postgresql-limitless
+control_domain: logging-monitoring-detection
+control: threat-detection
+overall: shared
+responsibility:
+  aws: Provides GuardDuty RDS Protection to profile login events for access threats.
+  customer: Turns on RDS Protection so GuardDuty can consume Aurora login events.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/limitless-monitoring.gd.html
+  source_type: aws-doc
+  quote: GuardDuty RDS Protection analyzes and profiles login events for potential access threats to your Amazon Aurora databases.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-postgresql-limitless-threat-detection-1
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/limitless-monitoring.gd.html
+  source_type: aws-doc
+  quote: When you turn on RDS Protection, GuardDuty consumes RDS login events from your Aurora databases.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-postgresql-limitless-threat-detection-2
+frameworks:
+  nist_800_53:
+  - SI-4
+  iso_27001_2022:
+  - A.8.16
+  soc2:
+  - CC7.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS runs the detection service; the customer enables it for its clusters.

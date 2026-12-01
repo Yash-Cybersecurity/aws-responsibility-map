@@ -1,0 +1,31 @@
+service: elasticache
+control_domain: backup-recovery-resilience
+control: disaster-recovery-availability
+overall: shared
+responsibility:
+  aws: Provides AWS Regions and Availability Zones for cache deployment.
+  customer: Plans its cache implementation so failures have minimal impact on applications and data.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/disaster-recovery-resiliency.html
+  source_type: aws-doc
+  quote: The AWS global infrastructure is built around AWS Regions and Availability Zones.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elasticache-disaster-recovery-availability-1
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/disaster-recovery-resiliency.html
+  source_type: aws-doc
+  quote: When planning your Amazon ElastiCache implementation, you should plan so that failures have a minimal impact upon your application and data.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elasticache-disaster-recovery-availability-2
+frameworks:
+  nist_800_53:
+  - CP-10
+  iso_27001_2022:
+  - A.8.13
+  soc2:
+  - A1.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides the fault-isolated infrastructure; the customer plans for failure.

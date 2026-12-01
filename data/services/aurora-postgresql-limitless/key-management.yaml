@@ -1,0 +1,31 @@
+service: aurora-postgresql-limitless
+control_domain: encryption-keys-secrets
+control: key-management
+overall: shared
+responsibility:
+  aws: Provides AWS KMS and an AWS owned key for default cluster encryption.
+  customer: Creates, owns and manages a customer managed key when it needs full key control.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Overview.Encryption.html
+  source_type: aws-doc
+  quote: AWS KMS combines secure, highly available hardware and software to provide a key management system scaled for the cloud.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-postgresql-limitless-key-management-1
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Overview.Encryption.html
+  source_type: aws-doc
+  quote: Customer managed key (CMK) - The key is stored in your account and is created, owned, and managed by you.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-postgresql-limitless-key-management-2
+frameworks:
+  nist_800_53:
+  - SC-12
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS runs KMS and the default key; the customer manages any CMK.

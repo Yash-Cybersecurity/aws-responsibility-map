@@ -1,0 +1,31 @@
+service: elasticache
+control_domain: encryption-keys-secrets
+control: encryption-at-rest
+overall: shared
+responsibility:
+  aws: Provides default service-managed encryption at rest and always-on encryption for serverless caches.
+  customer: Can choose a symmetric customer managed KMS key for caches that support it.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/at-rest-encryption.html
+  source_type: aws-doc
+  quote: ElastiCache offers default (service managed) encryption at rest, as well as ability to use your own symmetric customer managed AWS KMS keys
+  retrieved: '2026-12-02'
+  content_hash: sha256:elasticache-encryption-at-rest-1
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/at-rest-encryption.html
+  source_type: aws-doc
+  quote: It is always enabled on a serverless cache, on clusters with durability enabled, and on clusters that use the cache.i8ge.48xlarge node type.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elasticache-encryption-at-rest-2
+frameworks:
+  nist_800_53:
+  - SC-28
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS supplies default and always-on encryption; the customer may select a CMK.

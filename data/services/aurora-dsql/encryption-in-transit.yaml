@@ -1,0 +1,31 @@
+service: aurora-dsql
+control_domain: encryption-keys-secrets
+control: encryption-in-transit
+overall: shared
+responsibility:
+  aws: Encrypts all Aurora DSQL communications with TLS by default.
+  customer: Uses clients that support TLS 1.2 or later when connecting to a cluster.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/data-encryption.html
+  source_type: aws-doc
+  quote: Aurora DSQL encrypts all communications using Transport Layer Security (TLS) by default
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-dsql-encryption-in-transit-1
+- url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/infrastructure-security.html
+  source_type: aws-doc
+  quote: Clients must support Transport Layer Security (TLS) 1.2 or later.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-dsql-encryption-in-transit-2
+frameworks:
+  nist_800_53:
+  - SC-8
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS enables TLS by default; the customer must use a compatible client.

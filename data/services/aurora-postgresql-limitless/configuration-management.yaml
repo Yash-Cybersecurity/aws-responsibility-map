@@ -1,0 +1,27 @@
+service: aurora-postgresql-limitless
+control_domain: configuration-asset-management
+control: configuration-management
+overall: customer
+responsibility:
+  aws: null
+  customer: Configures security for its own use cases and leaves managed processes to Aurora.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.html
+  source_type: aws-doc
+  quote: You have to configure security only for your use cases. You don't have to configure security access for processes that Amazon Aurora manages.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-postgresql-limitless-configuration-management-1
+frameworks:
+  nist_800_53:
+  - CM-2
+  - CM-6
+  iso_27001_2022:
+  - A.8.9
+  soc2:
+  - CC7.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: The customer configures the cluster security settings for its workloads.

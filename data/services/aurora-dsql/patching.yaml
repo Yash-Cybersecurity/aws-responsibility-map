@@ -1,0 +1,26 @@
+service: aurora-dsql
+control_domain: vulnerability-patch
+control: patching
+overall: aws
+responsibility:
+  aws: Applies guest operating system and database patches.
+  customer: null
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/configuration-vulnerability.html
+  source_type: aws-doc
+  quote: AWS handles basic security tasks like guest operating system (OS) and database patching, firewall configuration, and disaster recovery.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-dsql-patching-1
+frameworks:
+  nist_800_53:
+  - SI-2
+  iso_27001_2022:
+  - A.8.8
+  soc2:
+  - CC7.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: The Aurora DSQL vulnerability page assigns OS and database patching to AWS.

@@ -1,0 +1,31 @@
+service: aurora-dsql
+control_domain: identity-access
+control: privileged-root-access
+overall: customer
+responsibility:
+  aws: null
+  customer: Creates custom database roles instead of using the admin role for everyday operations.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/best-practices-security-preventative.html
+  source_type: aws-doc
+  quote: don't use the admin role in Aurora DSQL to perform everyday operations.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-dsql-privileged-root-access-1
+- url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/best-practices-security-preventative.html
+  source_type: aws-doc
+  quote: Instead, we recommend that you create custom database roles to manage and connect to your cluster.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-dsql-privileged-root-access-2
+frameworks:
+  nist_800_53:
+  - AC-6
+  iso_27001_2022:
+  - A.8.2
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: The docs recommend against routine admin use and assign role creation to the customer.

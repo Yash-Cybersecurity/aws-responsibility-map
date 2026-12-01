@@ -1,0 +1,31 @@
+service: elasticache
+control_domain: encryption-keys-secrets
+control: key-management
+overall: shared
+responsibility:
+  aws: Provides a service-managed default encryption key for caches.
+  customer: Chooses between the default key and a customer managed key when backing up a cache.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/at-rest-encryption.html
+  source_type: aws-doc
+  quote: ElastiCache offers default (service managed) encryption at rest, as well as ability to use your own symmetric customer managed AWS KMS keys in AWS Key Management Service (KMS).
+  retrieved: '2026-12-02'
+  content_hash: sha256:elasticache-key-management-1
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/at-rest-encryption.html
+  source_type: aws-doc
+  quote: When the cache is backed up, under encryption options, choose whether to use the default encryption key or a customer-managed key.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elasticache-key-management-2
+frameworks:
+  nist_800_53:
+  - SC-12
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS manages the default key; the customer can select a customer managed key.

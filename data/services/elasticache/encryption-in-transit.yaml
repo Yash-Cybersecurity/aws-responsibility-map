@@ -1,0 +1,31 @@
+service: elasticache
+control_domain: encryption-keys-secrets
+control: encryption-in-transit
+overall: shared
+responsibility:
+  aws: Enables in-transit encryption on all serverless caches.
+  customer: Enables in-transit encryption on node-based clusters when creating the replication group.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/in-transit-encryption.html
+  source_type: aws-doc
+  quote: All serverless caches have in-transit encryption enabled.
+  retrieved: '2026-12-02'
+  content_hash: sha256:elasticache-encryption-in-transit-1
+- url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/in-transit-encryption.html
+  source_type: aws-doc
+  quote: For node-based clusters, you can enable in-transit encryption on a replication group by setting the parameter TransitEncryptionEnabled to true
+  retrieved: '2026-12-02'
+  content_hash: sha256:elasticache-encryption-in-transit-2
+frameworks:
+  nist_800_53:
+  - SC-8
+  iso_27001_2022:
+  - A.8.24
+  soc2:
+  - CC6.1
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS enables TLS on serverless; the customer enables it on node-based clusters.

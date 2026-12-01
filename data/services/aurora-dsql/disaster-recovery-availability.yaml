@@ -1,0 +1,31 @@
+service: aurora-dsql
+control_domain: backup-recovery-resilience
+control: disaster-recovery-availability
+overall: shared
+responsibility:
+  aws: Provides Multi-AZ availability for single-Region clusters and multi-Region cluster options.
+  customer: Chooses the single-Region or multi-Region topology that meets its availability needs.
+  model_provider: null
+sources:
+- url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/disaster-recovery-resiliency.html
+  source_type: aws-doc
+  quote: By default, single-Region clusters in Aurora DSQL have Multi-AZ availability, providing tolerance to major component failures and infrastructure disruptions that might impact access to a full AZ.
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-dsql-disaster-recovery-availability-1
+- url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/disaster-recovery-resiliency.html
+  source_type: aws-doc
+  quote: Multi-Region clusters provide all of the benefits from Multi-AZ resiliency while still providing the strongly consistent database availability
+  retrieved: '2026-12-02'
+  content_hash: sha256:aurora-dsql-disaster-recovery-availability-2
+frameworks:
+  nist_800_53:
+  - CP-10
+  iso_27001_2022:
+  - A.8.13
+  soc2:
+  - A1.2
+review:
+  status: draft
+  reviewed_on: '2026-12-02'
+  confidence: high
+  rationale: AWS provides the resilient topology; the customer selects single-Region or multi-Region.

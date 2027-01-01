@@ -3,8 +3,8 @@ control_domain: backup-recovery-resilience
 control: backup
 overall: shared
 responsibility:
-  aws: "Runs on-demand backups and point-in-time recovery and stores backups encrypted."
-  customer: "Create on-demand backups or enable PITR and set the recovery period for each table."
+  aws: "Provides on-demand backup and point-in-time recovery that store backups encrypted."
+  customer: "Creates and maintains on-demand backups and PITR settings, including the recovery period for each table."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Backup-and-Restore.html

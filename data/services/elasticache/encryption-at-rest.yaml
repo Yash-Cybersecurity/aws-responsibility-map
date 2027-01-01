@@ -4,7 +4,7 @@ control: encryption-at-rest
 overall: shared
 responsibility:
   aws: Provides default service-managed encryption at rest and always-on encryption for serverless caches.
-  customer: Can choose a symmetric customer managed KMS key for caches that support it.
+  customer: "Configures encryption options and selects a customer managed KMS key where supported."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/at-rest-encryption.html

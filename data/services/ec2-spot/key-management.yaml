@@ -4,7 +4,7 @@ control: key-management
 overall: shared
 responsibility:
   aws: Creates and manages the default AWS managed KMS key used for EBS encryption.
-  customer: Can choose a customer managed KMS key and manages its key policy.
+  customer: "Selects a customer managed KMS key and maintains its key policy."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html

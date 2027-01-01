@@ -4,7 +4,7 @@ control: encryption-in-transit
 overall: shared
 responsibility:
   aws: Encrypts traffic between Availability Zones at the physical layer.
-  customer: Uses SSL/TLS to encrypt application connections to the DB cluster.
+  customer: "Configures SSL/TLS to encrypt application connections to the DB cluster."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Overview.Encryption.html

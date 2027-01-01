@@ -3,8 +3,8 @@ control_domain: network-security
 control: traffic-filtering
 overall: shared
 responsibility:
-  aws: Provides security groups and network ACLs to control inbound and outbound traffic.
-  customer: Write security group and network ACL rules that allow only the traffic each resource needs.
+  aws: "Provides security groups and network ACLs that enable inbound and outbound traffic filtering."
+  customer: "Configures and maintains security group and network ACL rules that allow only the traffic each resource needs."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html

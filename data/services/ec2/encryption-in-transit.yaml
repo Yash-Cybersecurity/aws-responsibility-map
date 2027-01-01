@@ -1,10 +1,10 @@
 service: ec2
 control_domain: encryption-keys-secrets
 control: encryption-in-transit
-overall: customer
+overall: shared
 responsibility:
   aws: "Encrypts traffic on the AWS global network at the physical layer."
-  customer: "Use an encryption protocol such as TLS between clients and your instances."
+  customer: "Configures an encryption protocol such as TLS between clients and its instances."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/data-protection.html
@@ -20,4 +20,4 @@ review:
   status: human_reviewed
   reviewed_on: "2026-11-11"
   confidence: high
-  rationale: "AWS secures the network fabric; the customer owns application-level TLS."
+  rationale: "AWS encrypts its network fabric; the customer configures TLS for client-to-instance traffic."

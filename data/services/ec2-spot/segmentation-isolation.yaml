@@ -4,7 +4,7 @@ control: segmentation-isolation
 overall: shared
 responsibility:
   aws: Isolates EC2 instances on the same physical host from each other with the hypervisor.
-  customer: Uses separate VPCs and subnets to isolate workloads and application tiers.
+  customer: "Configures separate VPCs and subnets to isolate workloads and application tiers."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/infrastructure-security.html

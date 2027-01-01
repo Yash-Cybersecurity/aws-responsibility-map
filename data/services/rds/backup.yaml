@@ -3,8 +3,8 @@ control_domain: backup-recovery-resilience
 control: backup
 overall: shared
 responsibility:
-  aws: "Provides automated backups and snapshots."
-  customer: "Configure retention, copy snapshots and test restores."
+  aws: "Provides automated backups and snapshots that enable data recovery."
+  customer: "Configures and maintains retention, snapshot copies, and restore testing."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html

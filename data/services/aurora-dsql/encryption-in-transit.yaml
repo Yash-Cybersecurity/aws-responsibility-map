@@ -4,7 +4,7 @@ control: encryption-in-transit
 overall: shared
 responsibility:
   aws: Encrypts all Aurora DSQL communications with TLS by default.
-  customer: Uses clients that support TLS 1.2 or later when connecting to a cluster.
+  customer: "Configures clients to use TLS 1.2 or later when connecting to a cluster."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/data-encryption.html

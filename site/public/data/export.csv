@@ -131,7 +131,7 @@ ec2,configuration-asset-management,configuration-management,customer,human_revie
 ec2,data-classification-protection,data-classification,customer,human_reviewed,2026-11-11
 ec2,backup-recovery-resilience,disaster-recovery-availability,shared,human_reviewed,2026-11-12
 ec2,encryption-keys-secrets,encryption-at-rest,shared,human_reviewed,2026-11-11
-ec2,encryption-keys-secrets,encryption-in-transit,customer,human_reviewed,2026-11-11
+ec2,encryption-keys-secrets,encryption-in-transit,shared,human_reviewed,2026-11-11
 ec2,incident-response,incident-response,shared,draft,2026-11-11
 ec2,encryption-keys-secrets,key-management,shared,human_reviewed,2026-11-11
 ec2,logging-monitoring-detection,logging,shared,draft,2026-11-05

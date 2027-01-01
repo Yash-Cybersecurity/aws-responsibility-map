@@ -3,8 +3,8 @@ control_domain: identity-access
 control: authorization-policies
 overall: shared
 responsibility:
-  aws: "Provides IAM integration and access management features."
-  customer: "Manage access to data using IAM roles and other service configurations to apply appropriate permissions."
+  aws: "Provides AWS IAM and S3 bucket policies that enable access control."
+  customer: "Creates and maintains IAM policies and bucket policies to apply least-privilege permissions."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html

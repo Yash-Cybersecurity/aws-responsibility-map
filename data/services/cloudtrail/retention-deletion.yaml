@@ -4,7 +4,7 @@ control: retention-deletion
 overall: customer
 responsibility:
   aws: null
-  customer: Chooses the retention period for CloudTrail Lake event data stores, up to about 10 years.
+  customer: "Configures the retention period for CloudTrail Lake event data stores, up to about 10 years."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake.html

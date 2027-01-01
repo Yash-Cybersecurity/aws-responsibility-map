@@ -3,8 +3,8 @@ control_domain: identity-access
 control: authorization-policies
 overall: shared
 responsibility:
-  aws: Provides IAM to control who can manage Aurora resources.
-  customer: Writes IAM policies and grants PostgreSQL privileges to database roles.
+  aws: "Provides AWS IAM mechanisms that enable authentication and authorization for Aurora resources."
+  customer: "Creates and maintains IAM policies and grants PostgreSQL privileges to database roles."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAM.html

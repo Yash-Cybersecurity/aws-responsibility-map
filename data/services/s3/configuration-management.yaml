@@ -3,8 +3,8 @@ control_domain: configuration-asset-management
 control: configuration-management
 overall: customer
 responsibility:
-  aws: "Provides AWS Config and S3 security best practices."
-  customer: "Enable AWS Config and audit bucket configuration."
+  aws: "Provides AWS Config, which enables visibility into resource configuration and change history."
+  customer: "Enables and maintains AWS Config rules and audits bucket configuration."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/vulnerability-analysis-and-management.html

@@ -4,7 +4,7 @@ control: key-management
 overall: shared
 responsibility:
   aws: "Manages the AWS managed key aws/elasticfilesystem for metadata and default file data encryption."
-  customer: "Choose a customer managed KMS key, configure its key policy and enable rotation."
+  customer: "Creates and maintains a customer managed KMS key, its key policy, and rotation."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/efs/latest/ug/EFSKMS.html

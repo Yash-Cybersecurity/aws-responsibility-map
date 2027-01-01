@@ -4,7 +4,7 @@ control: logging
 overall: shared
 responsibility:
   aws: Records API calls and authenticated connection attempts in CloudTrail.
-  customer: Configures audit log delivery to an S3 bucket and chooses which statement classes to audit.
+  customer: "Configures and maintains audit log delivery to an S3 bucket and selects the statement classes to audit."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/logging-using-cloudtrail.html

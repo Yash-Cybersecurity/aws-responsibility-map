@@ -3,8 +3,8 @@ control_domain: network-security
 control: traffic-filtering
 overall: shared
 responsibility:
-  aws: Creates internet-facing or internal load balancers inside a VPC.
-  customer: Configure security groups so load balancers and targets accept traffic only from the intended clients.
+  aws: "Provides internet-facing and internal load balancers in a VPC that enable network placement and traffic control."
+  customer: "Configures and maintains security groups so load balancers and targets accept traffic only from intended clients."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/infrastructure-security.html

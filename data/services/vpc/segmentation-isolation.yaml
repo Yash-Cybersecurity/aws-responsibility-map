@@ -3,8 +3,8 @@ control_domain: network-security
 control: segmentation-isolation
 overall: shared
 responsibility:
-  aws: Provides a logically isolated virtual network, subnets, and private connectivity through AWS PrivateLink.
-  customer: Choose separate VPCs and subnets to isolate workloads, tiers, and internet-facing resources.
+  aws: "Provides a logically isolated virtual network, subnets, and private connectivity through AWS PrivateLink that enable network segmentation."
+  customer: "Designs and maintains separate VPCs and subnets to isolate workloads, tiers, and internet-facing resources."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html

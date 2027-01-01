@@ -3,8 +3,8 @@ control_domain: logging-monitoring-detection
 control: logging
 overall: shared
 responsibility:
-  aws: Provides control plane logging that sends audit and diagnostic logs to CloudWatch Logs.
-  customer: Enable each control plane log type and retain the logs.
+  aws: "Provides control plane logging that enables audit and diagnostic logs to be sent to CloudWatch Logs."
+  customer: "Enables and maintains each control plane log type and retains the logs."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/eks/latest/userguide/control-plane-logs.html

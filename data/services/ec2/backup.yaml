@@ -4,7 +4,7 @@ control: backup
 overall: customer
 responsibility:
   aws: null
-  customer: "Create and manage EBS snapshots and AMIs."
+  customer: "Creates and maintains EBS snapshots and AMIs for instance backup."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html

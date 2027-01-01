@@ -3,8 +3,8 @@ control_domain: identity-access
 control: authorization-policies
 overall: shared
 responsibility:
-  aws: Provides IAM and RBAC for authenticating and authorizing cache users.
-  customer: Creates IAM policies, users and user groups, and assigns access strings.
+  aws: "Provides IAM and RBAC mechanisms that enable authentication and authorization of cache users."
+  customer: "Creates and maintains IAM policies, users, and user groups, and assigns access strings."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/IAM.html

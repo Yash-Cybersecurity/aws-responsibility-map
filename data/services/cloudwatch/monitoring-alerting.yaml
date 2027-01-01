@@ -3,8 +3,8 @@ control_domain: logging-monitoring-detection
 control: monitoring-alerting
 overall: shared
 responsibility:
-  aws: Provides CloudWatch alarms that watch metrics and notify or act when a threshold is breached.
-  customer: Creates alarms, sets thresholds, and configures the notification or action targets.
+  aws: "Provides CloudWatch alarms that enable metric monitoring, notification, and automated action."
+  customer: "Creates and maintains alarms, thresholds, and notification or action targets."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html

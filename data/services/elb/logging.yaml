@@ -4,7 +4,7 @@ control: logging
 overall: shared
 responsibility:
   aws: Provides optional access logs that capture detailed information about requests sent to the load balancer.
-  customer: Enable access logs and choose the S3 bucket or CloudWatch Logs destination that stores them.
+  customer: "Enables and maintains access logs and the S3 bucket or CloudWatch Logs destination that stores them."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html

@@ -4,7 +4,7 @@ control: encryption-in-transit
 overall: shared
 responsibility:
   aws: Encrypts traffic across AWS Regions and between Availability Zones at the physical layer.
-  customer: Uses TLS or another encryption protocol between clients and EC2 instances.
+  customer: "Configures TLS or another encryption protocol between clients and EC2 instances."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/data-protection.html

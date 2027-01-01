@@ -4,7 +4,7 @@ control: encryption-at-rest
 overall: shared
 responsibility:
   aws: "Provides Amazon RDS encryption using AES-256."
-  customer: "Enable encryption at DB instance creation; manage KMS keys."
+  customer: "Enables encryption at DB instance creation and maintains the KMS keys."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html

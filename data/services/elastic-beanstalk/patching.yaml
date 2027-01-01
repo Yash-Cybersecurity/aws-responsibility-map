@@ -4,7 +4,7 @@ control: patching
 overall: shared
 responsibility:
   aws: Applies patch and minor updates automatically through managed platform updates.
-  customer: Keeps environments on supported platform versions and patches components if managed updates are disabled.
+  customer: "Maintains environments on supported platform versions and patches components if managed updates are disabled."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/vulnerability-analysis-and-management.html

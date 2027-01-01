@@ -3,8 +3,8 @@ control_domain: logging-monitoring-detection
 control: threat-detection
 overall: shared
 responsibility:
-  aws: Provides GuardDuty RDS Protection to profile login events for access threats.
-  customer: Turns on RDS Protection so GuardDuty can consume Aurora login events.
+  aws: "Provides GuardDuty RDS Protection, which analyzes and profiles login events for access threats."
+  customer: "Enables and maintains RDS Protection and investigates its findings."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/limitless-monitoring.gd.html

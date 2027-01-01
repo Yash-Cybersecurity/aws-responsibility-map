@@ -4,7 +4,7 @@ control: encryption-at-rest
 overall: shared
 responsibility:
   aws: Always encrypts CloudWatch data at rest, using AWS owned keys by default.
-  customer: Can optionally use a customer managed KMS key for CloudWatch Dataset resources.
+  customer: "Configures a customer managed KMS key for CloudWatch Dataset resources when required."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/data-protection.html

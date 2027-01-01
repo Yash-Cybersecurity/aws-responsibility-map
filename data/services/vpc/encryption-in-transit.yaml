@@ -3,8 +3,8 @@ control_domain: encryption-keys-secrets
 control: encryption-in-transit
 overall: shared
 responsibility:
-  aws: Encrypts VPC traffic with Nitro system hardware and application-layer encryption, and drops unencrypted traffic at PrivateLink endpoints.
-  customer: Enable monitor or enforce mode, review flow logs, and configure exclusions for resources you encrypt yourself.
+  aws: "Provides Nitro-based encryption in transit and VPC Encryption Controls that enable encryption enforcement."
+  customer: "Configures and maintains VPC Encryption Controls in monitor or enforce mode, reviews flow logs, and maintains exclusions for resources it encrypts itself."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-encryption-controls.html

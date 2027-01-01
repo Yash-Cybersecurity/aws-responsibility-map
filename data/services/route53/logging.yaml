@@ -3,8 +3,8 @@ control_domain: logging-monitoring-detection
 control: logging
 overall: shared
 responsibility:
-  aws: Provides public DNS query logging for hosted zones.
-  customer: Configure query logging and choose the CloudWatch Logs log group that receives the logs.
+  aws: "Provides public DNS query logging that enables logging of queries received by hosted zones."
+  customer: "Configures and maintains query logging and the CloudWatch Logs log group that receives the logs."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/query-logs.html

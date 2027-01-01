@@ -3,8 +3,8 @@ control_domain: vulnerability-patch
 control: patching
 overall: shared
 responsibility:
-  aws: Releases patches that appear as pending maintenance for Limitless clusters.
-  customer: Applies pending patches during the maintenance window it controls.
+  aws: "Releases patches and applies pending maintenance during the maintenance window."
+  customer: "Configures and maintains the maintenance window during which pending patches are applied."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/limitless-upg.html
@@ -28,4 +28,4 @@ review:
   status: draft
   reviewed_on: '2026-12-02'
   confidence: high
-  rationale: AWS publishes patches; the customer applies them in its maintenance window.
+  rationale: "AWS publishes and applies patches during the maintenance window the customer configures."

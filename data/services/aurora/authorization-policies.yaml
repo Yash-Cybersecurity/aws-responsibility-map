@@ -3,8 +3,8 @@ control_domain: identity-access
 control: authorization-policies
 overall: shared
 responsibility:
-  aws: "Provides IAM and security groups to control access to Aurora resources."
-  customer: "Create IAM policies and database users, and grant least-privilege access."
+  aws: "Provides AWS IAM and security group mechanisms that enable access control for Aurora resources."
+  customer: "Creates and maintains IAM policies and database users, and grants least-privilege access."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAM.html

@@ -3,8 +3,8 @@ control_domain: backup-recovery-resilience
 control: backup
 overall: shared
 responsibility:
-  aws: "Integrates with AWS Backup and enables a default backup plan for file systems created in the console."
-  customer: "Configure backup plans, retention and restore testing, and enable backups for CLI or API-created file systems."
+  aws: "Provides AWS Backup integration and a default backup plan for file systems created in the console."
+  customer: "Configures and maintains backup plans, retention, and restore testing, and enables backups for CLI- or API-created file systems."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/efs/latest/ug/awsbackup.html

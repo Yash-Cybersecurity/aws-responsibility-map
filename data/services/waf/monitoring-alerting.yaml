@@ -3,8 +3,8 @@ control_domain: logging-monitoring-detection
 control: monitoring-alerting
 overall: shared
 responsibility:
-  aws: Provides CloudWatch alarms, CloudTrail logs, and web ACL traffic logging for monitoring.
-  customer: Configure CloudWatch alarms and review the logs for events that need a response.
+  aws: "Provides CloudWatch alarms, CloudTrail logs, and web ACL traffic logging that enable monitoring."
+  customer: "Configures and maintains CloudWatch alarms and reviews the logs for events that need a response."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-incident-response.html

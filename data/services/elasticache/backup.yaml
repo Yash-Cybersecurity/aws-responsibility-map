@@ -4,7 +4,7 @@ control: backup
 overall: shared
 responsibility:
   aws: Writes cache backups to Amazon S3 for durable storage.
-  customer: Creates snapshots and schedules automatic backups for its caches.
+  customer: "Creates and maintains snapshots and automatic backup schedules for its caches."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups.html

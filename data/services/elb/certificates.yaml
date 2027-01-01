@@ -3,8 +3,8 @@ control_domain: encryption-keys-secrets
 control: certificates
 overall: shared
 responsibility:
-  aws: Provides AWS Certificate Manager to issue and deploy certificates on load balancers.
-  customer: Request, renew, or replace the certificates used by each secure listener before they expire.
+  aws: "Provides AWS Certificate Manager, which enables certificate issuance and deployment on load balancers."
+  customer: "Requests, renews, and replaces the certificates used by each secure listener before they expire."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/https-listener-certificates.html

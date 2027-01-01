@@ -4,7 +4,7 @@ control: segmentation-isolation
 overall: customer
 responsibility:
   aws: null
-  customer: Uses VPC boundaries and subnets to isolate application resources and control traffic.
+  customer: "Configures VPC boundaries and subnets to isolate application resources and control traffic."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/security-data-protection-internetwork.html

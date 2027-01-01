@@ -3,8 +3,8 @@ control_domain: network-security
 control: segmentation-isolation
 overall: shared
 responsibility:
-  aws: Requires Aurora DB clusters to be created in an Amazon VPC.
-  customer: Runs the DB cluster in a VPC for network access control.
+  aws: "Requires Aurora DB clusters to be created in an Amazon VPC that provides network isolation."
+  customer: "Configures and maintains the DB cluster's VPC placement and network access controls."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Security.html

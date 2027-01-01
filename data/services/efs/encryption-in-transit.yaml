@@ -3,8 +3,8 @@ control_domain: encryption-keys-secrets
 control: encryption-in-transit
 overall: shared
 responsibility:
-  aws: "Provides TLS endpoints and the EFS mount helper to establish encrypted connections."
-  customer: "Mount the file system with the TLS option, or attach a policy that denies non-TLS access."
+  aws: "Provides TLS endpoints and the EFS mount helper that enable encrypted connections."
+  customer: "Configures and enforces TLS mount options or a policy that denies non-TLS access."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/efs/latest/ug/encryption-in-transit.html

@@ -3,8 +3,8 @@ control_domain: network-security
 control: traffic-filtering
 overall: shared
 responsibility:
-  aws: "Provides IAM Access Analyzer for public and cross-account access findings."
-  customer: "Verify and restrict public and cross-account access."
+  aws: "Provides IAM Access Analyzer, which generates findings for public and cross-account access."
+  customer: "Reviews findings and restricts public and cross-account access."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html

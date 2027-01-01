@@ -3,8 +3,8 @@ control_domain: application-api-security
 control: application-api-security
 overall: shared
 responsibility:
-  aws: Signs every DNSSEC response for a hosted zone using public key cryptography.
-  customer: Enable DNSSEC signing for the hosted zones that need response integrity validation.
+  aws: "Provides DNSSEC signing that signs every response for a hosted zone using public key cryptography."
+  customer: "Enables and maintains DNSSEC signing for the hosted zones that need response integrity validation."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-configuring-dnssec.html

@@ -4,7 +4,7 @@ control: encryption-at-rest
 overall: shared
 responsibility:
   aws: Encrypts IAM Identity Center customer data at rest with AWS owned keys by default.
-  customer: Can choose a customer managed KMS key for workforce identity data in an organization instance.
+  customer: "Configures a customer managed KMS key for workforce identity data in an organization instance."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/singlesignon/latest/userguide/encryption-at-rest.html

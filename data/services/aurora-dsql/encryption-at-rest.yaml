@@ -4,7 +4,7 @@ control: encryption-at-rest
 overall: shared
 responsibility:
   aws: Encrypts all Aurora DSQL clusters at rest by default with AWS owned keys.
-  customer: Can choose a customer managed KMS key to control the key and its policy.
+  customer: "Configures a customer managed KMS key to control the key and its policy."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/data-encryption.html

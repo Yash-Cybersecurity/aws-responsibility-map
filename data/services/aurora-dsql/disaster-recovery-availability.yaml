@@ -4,7 +4,7 @@ control: disaster-recovery-availability
 overall: shared
 responsibility:
   aws: Provides Multi-AZ availability for single-Region clusters and multi-Region cluster options.
-  customer: Chooses the single-Region or multi-Region topology that meets its availability needs.
+  customer: "Selects and configures the single-Region or multi-Region topology that meets its availability needs."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/disaster-recovery-resiliency.html

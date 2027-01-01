@@ -3,8 +3,8 @@ control_domain: incident-response
 control: incident-response
 overall: shared
 responsibility:
-  aws: "Provides CloudTrail and GuardDuty detection for S3."
-  customer: "Enable detection and respond to S3 incidents."
+  aws: "Provides AWS CloudTrail and Amazon GuardDuty detection services that enable S3 incident detection."
+  customer: "Enables and maintains detection and responds to S3 incidents."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html

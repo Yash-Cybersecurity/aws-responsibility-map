@@ -4,7 +4,7 @@ control: authorization-policies
 overall: customer
 responsibility:
   aws: null
-  customer: "Configuring the IAM roles that are attached to the instance and the permissions associated with those roles."
+  customer: "Configures and maintains the IAM roles attached to instances and the permissions associated with those roles."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html

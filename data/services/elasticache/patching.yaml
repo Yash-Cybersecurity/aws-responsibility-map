@@ -4,7 +4,7 @@ control: patching
 overall: shared
 responsibility:
   aws: Automatically applies service updates, including critical security updates, to caches.
-  customer: Controls when self-service updates are applied to node-based clusters.
+  customer: "Schedules and controls self-service updates for node-based clusters."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Self-Service-Updates.html

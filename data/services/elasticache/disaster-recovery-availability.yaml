@@ -4,7 +4,7 @@ control: disaster-recovery-availability
 overall: shared
 responsibility:
   aws: Provides AWS Regions and Availability Zones for cache deployment.
-  customer: Plans its cache implementation so failures have minimal impact on applications and data.
+  customer: "Plans and maintains its cache implementation so failures have minimal impact on applications and data."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/disaster-recovery-resiliency.html

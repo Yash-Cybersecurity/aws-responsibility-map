@@ -4,7 +4,7 @@ control: disaster-recovery-availability
 overall: shared
 responsibility:
   aws: Replaces unhealthy instances and launches capacity in other Availability Zones.
-  customer: Spans the Auto Scaling group across multiple Availability Zones and enables health checks.
+  customer: "Configures the Auto Scaling group to span multiple Availability Zones and enables health checks."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/disaster-recovery-resiliency.html

@@ -3,8 +3,8 @@ control_domain: network-security
 control: traffic-filtering
 overall: shared
 responsibility:
-  aws: Provides VPC security groups and task networking that attach an elastic network interface to each task.
-  customer: Configure security group rules to control inbound and outbound traffic to tasks.
+  aws: "Provides VPC security groups and task networking that enable traffic filtering for tasks."
+  customer: "Configures and maintains security group rules that control inbound and outbound traffic to tasks."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-network.html

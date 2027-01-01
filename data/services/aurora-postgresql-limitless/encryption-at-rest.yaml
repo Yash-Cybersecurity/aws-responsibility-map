@@ -4,7 +4,7 @@ control: encryption-at-rest
 overall: shared
 responsibility:
   aws: Encrypts new Aurora clusters at rest by default using AES-256 and AWS KMS.
-  customer: Can choose a customer managed KMS key when it needs control over the encryption key.
+  customer: "Configures a customer managed KMS key when it needs control over the encryption key."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Overview.Encryption.html

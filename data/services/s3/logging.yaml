@@ -3,8 +3,8 @@ control_domain: logging-monitoring-detection
 control: logging
 overall: shared
 responsibility:
-  aws: "Provides CloudTrail and S3 access logging features."
-  customer: "Enable detective controls such as AWS CloudTrail or Amazon GuardDuty for Amazon S3."
+  aws: "Provides AWS CloudTrail and S3 server access logging that enable logging of S3 API activity and access requests."
+  customer: "Configures and maintains trails, server access logs, and log destinations."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html

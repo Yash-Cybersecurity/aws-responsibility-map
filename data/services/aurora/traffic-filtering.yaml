@@ -3,8 +3,8 @@ control_domain: network-security
 control: traffic-filtering
 overall: shared
 responsibility:
-  aws: "Provides VPC security groups and private networking for DB clusters."
-  customer: "Configure security group ingress rules that allow only intended sources and ports."
+  aws: "Provides VPC security groups and private networking that enable traffic control for DB clusters."
+  customer: "Configures and maintains security group ingress rules that allow only intended sources and ports."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Overview.RDSSecurityGroups.html

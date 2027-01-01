@@ -4,7 +4,7 @@ control: key-management
 overall: shared
 responsibility:
   aws: "Manages SSE-S3 keys; integrates with AWS KMS for SSE-KMS."
-  customer: "Manage KMS key policies and key lifecycle when using SSE-KMS."
+  customer: "Creates and maintains KMS key policies and key lifecycle when using SSE-KMS."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html

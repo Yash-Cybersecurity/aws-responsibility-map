@@ -3,8 +3,8 @@ control_domain: logging-monitoring-detection
 control: logging
 overall: shared
 responsibility:
-  aws: "Provides CloudTrail and VPC Flow Logs."
-  customer: "Enable and configure logging for EC2 instances and VPCs."
+  aws: "Provides AWS CloudTrail and VPC Flow Logs that enable logging of EC2 API activity and network traffic."
+  customer: "Configures and maintains trails and flow logs, including their destinations and retention."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html

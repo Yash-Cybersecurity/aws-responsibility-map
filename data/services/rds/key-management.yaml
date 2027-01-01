@@ -4,7 +4,7 @@ control: key-management
 overall: shared
 responsibility:
   aws: "Provides AWS KMS integration for RDS encryption."
-  customer: "Choose and manage KMS keys used to encrypt DB instances and snapshots."
+  customer: "Selects and maintains the KMS keys used to encrypt DB instances and snapshots."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html

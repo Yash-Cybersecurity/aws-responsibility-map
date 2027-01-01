@@ -3,8 +3,8 @@ control_domain: network-security
 control: traffic-filtering
 overall: shared
 responsibility:
-  aws: "Provides network isolation and VPC endpoints."
-  customer: "Configure bucket policies, public access blocks, and VPC endpoints."
+  aws: "Provides VPC endpoints, bucket policies, and public access block mechanisms that enable network and access control for S3."
+  customer: "Configures and maintains bucket policies, public access blocks, and VPC endpoint policies to control access to buckets."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html

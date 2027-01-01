@@ -4,7 +4,7 @@ control: encryption-at-rest
 overall: shared
 responsibility:
   aws: "Encrypts new objects by default with SSE-S3 and manages the service-side keys."
-  customer: "Choose SSE-KMS/DSSE-KMS when key control is required; manage KMS key policies."
+  customer: "Configures SSE-KMS or DSSE-KMS and maintains the KMS key policies when key control is required."
   model_provider: null
 default_state:
   enabled_by_default: true

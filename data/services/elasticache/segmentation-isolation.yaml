@@ -3,8 +3,8 @@ control_domain: network-security
 control: segmentation-isolation
 overall: shared
 responsibility:
-  aws: Provides Amazon VPC networking for caches and VPC endpoints.
-  customer: Adds caches to its VPC and controls access with VPC security groups.
+  aws: "Provides Amazon VPC networking and VPC endpoints that enable network isolation for caches."
+  customer: "Configures and maintains VPC placement and subnet isolation for caches."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/VPCs.html

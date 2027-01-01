@@ -3,8 +3,8 @@ control_domain: identity-access
 control: authorization-policies
 overall: shared
 responsibility:
-  aws: Provides IAM and resource-based repository policies to control access to repositories.
-  customer: Write IAM and repository policies that grant least-privilege access to repositories and images.
+  aws: "Provides AWS IAM and ECR repository policies that enable access control."
+  customer: "Creates and maintains IAM and repository policies that grant least-privilege access to repositories and images."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policies.html

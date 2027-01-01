@@ -3,8 +3,8 @@ control_domain: network-security
 control: traffic-filtering
 overall: shared
 responsibility:
-  aws: "Provides VPC security groups, network ACLs and mount-target network isolation."
-  customer: "Configure security group and network ACL rules that allow NFS port 2049 only from intended clients."
+  aws: "Provides Security Groups, Network ACLs, and networking mechanisms that enable traffic filtering and network access control."
+  customer: "Configures and maintains Security Group and Network ACL rules to control which traffic can reach the file system, including restricting NFS (TCP 2049) access to authorized clients."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/efs/latest/ug/NFS-access-control-efs.html

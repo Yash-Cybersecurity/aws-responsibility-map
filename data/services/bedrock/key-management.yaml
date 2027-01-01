@@ -4,7 +4,7 @@ control: key-management
 overall: shared
 responsibility:
   aws: "Provides AWS KMS integration."
-  customer: "Manage KMS keys used for Bedrock encryption."
+  customer: "Creates and maintains the KMS keys used for Bedrock encryption."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html

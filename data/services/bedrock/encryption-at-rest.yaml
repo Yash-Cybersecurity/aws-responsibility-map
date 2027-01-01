@@ -7,7 +7,7 @@ layer: infra
 overall: shared
 responsibility:
   aws: "Provides encryption for data at rest in Amazon Bedrock."
-  customer: "Configure encryption and manage keys as needed."
+  customer: "Configures encryption options and maintains the KMS keys used by Bedrock."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html

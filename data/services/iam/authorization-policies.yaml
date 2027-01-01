@@ -3,8 +3,8 @@ control_domain: identity-access
 control: authorization-policies
 overall: shared
 responsibility:
-  aws: "Provides IAM infrastructure, authentication and authorization services."
-  customer: "Create and manage users, groups, roles and policies; validate them with IAM Access Analyzer."
+  aws: "Operates the IAM service and provides authentication and authorization mechanisms."
+  customer: "Creates and maintains users, groups, roles, and policies, and validates them with IAM Access Analyzer."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html

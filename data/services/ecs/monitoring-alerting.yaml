@@ -3,8 +3,8 @@ control_domain: logging-monitoring-detection
 control: monitoring-alerting
 overall: shared
 responsibility:
-  aws: Provides CloudWatch metrics, alarms and Container Insights for Amazon ECS.
-  customer: Configure CloudWatch alarms and respond to them.
+  aws: "Provides CloudWatch metrics, alarms, and Container Insights that enable monitoring of Amazon ECS."
+  customer: "Configures and maintains CloudWatch alarms and responds to them."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_cloudwatch_logs.html

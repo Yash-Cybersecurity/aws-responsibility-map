@@ -3,8 +3,8 @@ control_domain: network-security
 control: traffic-filtering
 overall: shared
 responsibility:
-  aws: Provides VPC security groups that control access to a cache.
-  customer: Configures security group rules that allow only intended sources to reach the cache.
+  aws: "Provides VPC security groups and VPC networking that enable access control for caches."
+  customer: "Configures and maintains security group rules that allow only intended sources to reach the cache."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/VPCs.html

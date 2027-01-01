@@ -4,7 +4,7 @@ control: key-management
 overall: shared
 responsibility:
   aws: Provides a service-managed default encryption key for caches.
-  customer: Chooses between the default key and a customer managed key when backing up a cache.
+  customer: "Selects the service-managed default key or a customer managed key and maintains its policy and rotation."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/at-rest-encryption.html

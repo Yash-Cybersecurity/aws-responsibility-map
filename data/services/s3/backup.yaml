@@ -3,8 +3,8 @@ control_domain: backup-recovery-resilience
 control: backup
 overall: shared
 responsibility:
-  aws: "Provides S3 Versioning, Replication, Object Lock and AWS Backup integration."
-  customer: "Configure versioning, replication, Object Lock and backup plans."
+  aws: "Provides S3 Versioning, Replication, Object Lock, and AWS Backup integration that enable backup and retention."
+  customer: "Configures and maintains versioning, replication, Object Lock, and backup plans."
   model_provider: null
 sources:
   - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/data-protection.html

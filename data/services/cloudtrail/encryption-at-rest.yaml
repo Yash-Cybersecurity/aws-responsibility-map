@@ -4,7 +4,7 @@ control: encryption-at-rest
 overall: shared
 responsibility:
   aws: Encrypts delivered log files and digest files by default, using SSE-KMS or SSE-S3.
-  customer: Chooses SSE-KMS and the KMS key when control over log file encryption is required.
+  customer: "Configures SSE-KMS and the KMS key when control over log file encryption is required."
   model_provider: null
 sources:
 - url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/encrypting-cloudtrail-log-files-with-aws-kms.html
